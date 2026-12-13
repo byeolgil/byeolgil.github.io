@@ -40,7 +40,15 @@
         <priority>0.9</priority>
     </url>
 
-    <!-- 5. 수도권 공설 화장장 7대 요금·예약 가이드 -->
+    <!-- 5. 수도권 장례식장 빈소 가격·검색 & e하늘 안내 -->
+    <url>
+        <loc>https://www.byeolgil.co.kr/funeral-halls.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- 6. 수도권 공설 화장장 7대 요금·예약 가이드 -->
     <url>
         <loc>https://www.byeolgil.co.kr/crematorium-guide.html</loc>
         <lastmod>2026-12-13</lastmod>
@@ -48,7 +56,7 @@
         <priority>0.9</priority>
     </url>
 
-    <!-- 6. 이용약관 -->
+    <!-- 7. 이용약관 -->
     <url>
         <loc>https://www.byeolgil.co.kr/terms.html</loc>
         <lastmod>2026-11-20</lastmod>
@@ -56,7 +64,7 @@
         <priority>0.3</priority>
     </url>
 
-    <!-- 7. 개인정보처리방침 -->
+    <!-- 8. 개인정보처리방침 -->
     <url>
         <loc>https://www.byeolgil.co.kr/privacy.html</loc>
         <lastmod>2026-11-20</lastmod>
