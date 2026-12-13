@@ -3059,6 +3059,135 @@
             word-break: keep-all;
         }
 
+        /* 질문사항 선택 칩 & 즉답 안내 + 바로 전화 연결 */
+        .question-chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .question-chip {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .question-chip input {
+            display: none;
+        }
+
+        .question-chip span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 15px;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .question-chip input:checked + span {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(22, 36, 71, 0.18);
+        }
+
+        .estimate-guide-list {
+            list-style: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-color);
+            display: grid;
+            gap: 10px;
+        }
+
+        .estimate-guide-list:empty {
+            display: none;
+        }
+
+        .estimate-guide-list li {
+            background: #f8fafc;
+            border-left: 3px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .estimate-guide-list li strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .estimate-call-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .estimate-call-btn {
+            flex: 1 1 260px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 24px;
+            background: var(--primary-color);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(22, 36, 71, 0.22);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .estimate-call-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .estimate-copy-btn {
+            flex: 0 1 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px 20px;
+            background: #ffffff;
+            color: var(--primary-color);
+            border: 1.5px solid var(--primary-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .estimate-copy-btn:hover {
+            background: #f1f5f9;
+        }
+
+        @media (max-width: 640px) {
+            .estimate-call-actions {
+                flex-direction: column;
+            }
+            .estimate-call-btn,
+            .estimate-copy-btn {
+                width: 100%;
+            }
+        }
+
         /* ========================================
            조립형 상품 실시간 셀프 견적 계산기
            ======================================== */
@@ -3711,7 +3840,7 @@
     <section class="estimate-section" id="estimate">
         <div class="estimate-container">
             <h2 class="section-title">수도권(서울·경기·인천) 장례 비용 견적</h2>
-            <p class="section-subtitle">지역과 예상 조문객 수를 선택하시면 맞춤형 예상 비용 가이드를 즉시 확인하실 수 있습니다</p>
+            <p class="section-subtitle">이메일·개인정보 입력 없이 조건과 궁금한 점을 선택하시면 즉시 안내를 확인하고 바로 전화 연결하실 수 있습니다</p>
 
             <!-- 임종 직후 긴급 행동 요령 배너 -->
             <div class="urgent-guide-banner">
@@ -3722,101 +3851,99 @@
                 </p>
             </div>
 
-            <div class="estimate-form">
-                <!--
-                     커스텀 견적 폼
-                     - action: Google Form의 formResponse URL
-                     - target: hidden_iframe으로 전송하여 페이지 리다이렉트 방지
-                     - hidden 필드: Google Form 필수 파라미터
-                -->
-                <form id="customEstimateForm"
-                      action="https://docs.google.com/forms/d/e/1FAIpQLSdb-etVBAPqxNnB4uVm3u8OiJfZiLY3iFD1U83WawmGI8lNvg/formResponse"
-                      method="POST"
-                      target="hidden_iframe">
-                    <!-- Google Form 필수 hidden 필드 -->
-                    <input type="hidden" name="fvv" value="1">
-                    <input type="hidden" name="pageHistory" value="0">
-                    <input type="hidden" name="entry.127725604_sentinel" value="">
+            <div class="estimate-form" id="customEstimateForm">
+                <!-- 첫 번째 행: 지역, 예상 조문객 수 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="estRegionSelect">장례 지역 (수도권 전용)</label>
+                        <select id="estRegionSelect">
+                            <option value="">선택하세요</option>
+                            <option value="서울특별시">서울특별시 (25개 구 전역)</option>
+                            <option value="경기도">경기도 (전지역 1~2시간 출동)</option>
+                            <option value="인천광역시">인천광역시 (전지역 1~2시간 출동)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estGuestSelect">예상 조문객 수</label>
+                        <select id="estGuestSelect">
+                            <option value="">선택하세요</option>
+                            <option value="무빈소(조용한가족장)">무빈소 (조용한 가족장)</option>
+                            <option value="50명내외(가족중심장례)">50명 내외 (가족중심장례)</option>
+                            <option value="100명내외(소규모장례)">100명 내외 (소규모장례)</option>
+                            <option value="200명내외(중규모장례)">200명 내외 (중규모장례)</option>
+                            <option value="300명이상(대규모장례)">300명 이상 (대규모장례)</option>
+                        </select>
+                    </div>
+                </div>
 
-                    <!-- 첫 번째 행: 지역, 예상 조문객 수 -->
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>장례 지역 (수도권 전용) *</label>
-                            <select name="entry.1488250226" id="estRegionSelect" required>
-                                <option value="">선택하세요</option>
-                                <option value="서울특별시">서울특별시 (25개 구 전역)</option>
-                                <option value="경기도">경기도 (전지역 1~2시간 출동)</option>
-                                <option value="인천광역시">인천광역시 (전지역 1~2시간 출동)</option>
-                            </select>
+                <!-- 두 번째 행: 현재 상황 (라디오 버튼) -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>현재 상황</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="status1" name="estStatus" value="사전 준비중">
+                            <label for="status1">사전 준비중</label>
                         </div>
-                        <div class="form-group">
-                            <label>예상 조문객 수 *</label>
-                            <select name="entry.1973785854" id="estGuestSelect" required>
-                                <option value="">선택하세요</option>
-                                <option value="무빈소(조용한가족장)">무빈소 (조용한 가족장)</option>
-                                <option value="50명내외(가족중심장례)">50명 내외 (가족중심장례)</option>
-                                <option value="100명내외(소규모장례)">100명 내외 (소규모장례)</option>
-                                <option value="200명내외(중규모장례)">200명 내외 (중규모장례)</option>
-                                <option value="300명이상(대규모장례)">300명 이상 (대규모장례)</option>
-                            </select>
+                        <div class="radio-option">
+                            <input type="radio" id="status2" name="estStatus" value="병원 임종">
+                            <label for="status2">병원 임종</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="status3" name="estStatus" value="자택 임종">
+                            <label for="status3">자택 임종</label>
                         </div>
                     </div>
+                </div>
 
-                    <!-- 실시간 예상 견적 프리뷰 박스 -->
-                    <div class="estimate-preview-box" id="estimatePreviewBox" aria-live="polite">
-                        <div class="estimate-preview-title" id="previewTypeName">별길상조 맞춤 예상 견적 가이드</div>
-                        <div class="estimate-preview-price" id="previewPriceRange"></div>
-                        <p class="estimate-preview-desc" id="previewDesc"></p>
-                    </div>
-
-                    <!-- 두 번째 행: 현재 상황 (라디오 버튼) -->
-                    <div class="form-group" style="margin-bottom: 20px;">
-                        <label>현재 상황 *</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" id="status1" name="entry.127725604" value="사전준비중" required>
-                                <label for="status1">사전 준비중</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" id="status2" name="entry.127725604" value="병원 임종">
-                                <label for="status2">병원 임종</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" id="status3" name="entry.127725604" value="자택 임종">
-                                <label for="status3">자택 임종</label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 세 번째 행: 성함, 연락처 -->
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>성함 *</label>
-                            <input type="text" name="entry.1752863055" placeholder="성함을 입력하세요" autocomplete="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>연락처 *</label>
-                            <input type="tel" name="entry.1666073132" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required>
-                        </div>
-                    </div>
-
-                    <!-- 개인정보 동의 체크박스 -->
-                    <div class="form-group" style="margin-top: 20px; margin-bottom: 10px;">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="privacyAgree" required>
-                            <span class="checkbox-text">개인정보 수집 및 이용에 동의합니다 (필수)</span>
+                <!-- 세 번째 행: 궁금한 질문사항 선택 (복수 선택) -->
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label>궁금한 질문사항 선택 (복수 선택 시 즉시 안내 표시)</label>
+                    <div class="question-chip-group">
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="cost">
+                            <span>무빈소·가족장 실제 총비용</span>
                         </label>
-                        <a href="#" id="privacyModalOpen" class="privacy-link">[전문보기]</a>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="hall">
+                            <span>장례식장 빈소 섭외·추천</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="crematorium">
+                            <span>수도권 화장장 예약·관내 비용</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="urgent">
+                            <span>임종 직후 고인 이송·긴급 절차</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="deduct">
+                            <span>미사용 품목 100% 차감 기준</span>
+                        </label>
                     </div>
+                </div>
 
-                    <!-- 제출 버튼 -->
-                    <button type="submit" class="estimate-btn">견적 상담 신청하기</button>
-                    <p style="margin-top: 14px; font-size: 0.85rem; color: var(--text-gray); text-align: center; line-height: 1.6; word-break: keep-all;">
-                        ※ 사망진단서 발급비용, 장례식장 빈소 임대료, 접객음식비, 공설 화장장 이용료는 시설에 직접 납부하시는 실비 항목입니다.
-                    </p>
-                </form>
-                <!-- Hidden iframe: 폼 제출 시 페이지 이동 없이 처리 -->
-                <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+                <!-- 실시간 예상 견적 & 질문사항 즉시 안내 박스 -->
+                <div class="estimate-preview-box active" id="estimatePreviewBox" aria-live="polite">
+                    <div class="estimate-preview-title" id="previewTypeName">[수도권 기준] 100% 후불제 맞춤 견적 &amp; 즉시 안내</div>
+                    <div class="estimate-preview-price" id="previewPriceRange">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</div>
+                    <p class="estimate-preview-desc" id="previewDesc">위에서 지역·조문객 수·현재 상황·궁금한 점을 선택하시면 맞춤 안내가 바로 표시됩니다. 별도 입력 없이 아래 버튼으로 전담 장례지도사와 즉시 통화하실 수 있습니다.</p>
+                    <ul class="estimate-guide-list" id="previewGuideItems"></ul>
+                </div>
+
+                <!-- 바로 전화 연결 CTA -->
+                <div class="estimate-call-actions">
+                    <a href="tel:1844-2241" class="estimate-call-btn" id="directCallEstimateBtn" aria-label="별길상조 24시간 상담 전화 1844-2241 바로 연결">
+                        📞 1844-2241 바로 전화 연결 (24시간 무료 상담)
+                    </a>
+                    <button type="button" class="estimate-copy-btn" id="copyEstimateSummaryBtn">
+                        📋 선택 내용 복사
+                    </button>
+                </div>
+
+                <p style="margin-top: 14px; font-size: 0.85rem; color: var(--text-gray); text-align: center; line-height: 1.6; word-break: keep-all;">
+                    ※ 개인정보 입력이나 이메일 대기 없이 365일 24시간 전담 장례지도사가 바로 연결됩니다.<br>
+                    ※ 사망진단서 발급비용, 장례식장 빈소 임대료, 접객음식비, 공설 화장장 이용료는 시설에 직접 납부하시는 실비 항목입니다.
+                </p>
             </div>
         </div>
     </section>
@@ -4500,7 +4627,7 @@
                     previewBox.classList.add('active');
                     previewType.textContent = '[셀프 견적 반영] ' + groupName + ' (' + selectedItems.length + '개 품목 선택)';
                     previewPrice.textContent = '예상 합계 ' + total.toLocaleString('ko-KR') + '원';
-                    previewDesc.textContent = '선택 품목: ' + (selectedItems.length ? selectedItems.join(', ') : '선택된 품목 없음') + ' (아래 성함과 연락처를 남겨주시면 해당 견적 기준으로 맞춤 안내해 드립니다.)';
+                    previewDesc.textContent = '선택 품목: ' + (selectedItems.length ? selectedItems.join(', ') : '선택된 품목 없음') + ' — 아래 바로 전화 연결 버튼을 누르시면 선택하신 견적 그대로 즉시 안내해 드립니다.';
                 }
             }
             var estimateSection = document.getElementById('estimate');
@@ -4512,43 +4639,150 @@
         (function initEstimatePreview() {
             var regionSelect = document.getElementById('estRegionSelect');
             var guestSelect = document.getElementById('estGuestSelect');
+            var statusRadios = document.querySelectorAll('input[name="estStatus"]');
+            var questionChecks = document.querySelectorAll('.est-question-check');
             var previewBox = document.getElementById('estimatePreviewBox');
             var previewType = document.getElementById('previewTypeName');
             var previewPrice = document.getElementById('previewPriceRange');
             var previewDesc = document.getElementById('previewDesc');
+            var guideList = document.getElementById('previewGuideItems');
+            var copyBtn = document.getElementById('copyEstimateSummaryBtn');
+
+            var STATUS_GUIDE = {
+                '사전 준비중': {
+                    title: '현재 상황 안내 · 사전 준비중',
+                    body: '사전 가입비·월납입금 없이 예상 조문객 수와 희망 지역 기준으로 총비용 시뮬레이션과 체크리스트를 무료로 안내받으실 수 있습니다.'
+                },
+                '병원 임종': {
+                    title: '긴급 행동 안내 · 병원 임종',
+                    body: '병원 영안실이나 사설 구급차와 먼저 계약하지 마시고 바로 1844-2241로 전화 주세요. 관내 이송 앰뷸런스 배차, 희망 장례식장 빈소 섭외, 공설 화장장 골든타임 예약을 동시에 진행합니다.'
+                },
+                '자택 임종': {
+                    title: '긴급 행동 안내 · 자택 임종',
+                    body: '지병 유무에 따른 검안·사망진단서 발급 절차부터 관내 고인 이송, 안치 장례식장 섭외까지 전담 장례지도사가 전화 즉시 단계별로 동행 안내합니다.'
+                }
+            };
+
+            var QUESTION_GUIDE = {
+                cost: {
+                    label: '무빈소·가족장 실제 총비용',
+                    body: '무빈소는 상조 149만 원 + 안치실·화장비 포함 총 약 230만~275만 원 선, 조문객 20~50인 소규모 가족장은 맞춤 상조 199만 원~ + 빈소·식대·화장비 포함 총 약 450만~660만 원 선입니다.'
+                },
+                hall: {
+                    label: '장례식장 빈소 섭외·추천',
+                    body: '서울·경기·인천 전 지역 대학병원·공공·전문 장례식장의 실시간 빈소 여부와 무빈소 가능 시설을 고인 위치·예산에 맞춰 즉시 섭외해 드립니다.'
+                },
+                crematorium: {
+                    label: '수도권 화장장 예약·관내 비용',
+                    body: '고인 주민등록 기준 관내 화장장은 대인 5만~16만 원(성남 5만·용인 10만·서울 12만·수원 15만·인천/함백산 16만), 관외는 100만 원입니다. 전담 지도사가 e하늘 골든타임 예약을 지원합니다.'
+                },
+                urgent: {
+                    label: '임종 직후 고인 이송·긴급 절차',
+                    body: '365일 24시간 1844-2241 연락 즉시 수도권 전 지역 1~2시간 내 국가공인 장례지도사와 관내 이송 앰뷸런스가 출동합니다.'
+                },
+                deduct: {
+                    label: '미사용 품목 100% 차감 기준',
+                    body: '패키지 이용 시 미사용 남성 상복(5만/벌), 여성 상복(2만/벌), 접객도우미(12만/인), 수의(10만), 유골함(10만)은 발인 정산서에서 100% 현금 차감됩니다.'
+                }
+            };
+
+            function getSelectedStatus() {
+                for (var i = 0; i < statusRadios.length; i++) {
+                    if (statusRadios[i].checked) return statusRadios[i].value;
+                }
+                return '';
+            }
+
+            function getSelectedQuestions() {
+                var list = [];
+                for (var i = 0; i < questionChecks.length; i++) {
+                    if (questionChecks[i].checked) list.push(questionChecks[i].value);
+                }
+                return list;
+            }
+
+            function renderGuides() {
+                if (!guideList) return;
+                var itemsHtml = '';
+                var status = getSelectedStatus();
+                if (status && STATUS_GUIDE[status]) {
+                    itemsHtml += '<li><strong>' + STATUS_GUIDE[status].title + '</strong>' + STATUS_GUIDE[status].body + '</li>';
+                }
+                var qs = getSelectedQuestions();
+                for (var i = 0; i < qs.length; i++) {
+                    var info = QUESTION_GUIDE[qs[i]];
+                    if (info) {
+                        itemsHtml += '<li><strong>Q. ' + info.label + '</strong>' + info.body + '</li>';
+                    }
+                }
+                guideList.innerHTML = itemsHtml;
+            }
 
             function updatePreview() {
                 if (!regionSelect || !guestSelect || !previewBox) return;
                 var region = regionSelect.value;
                 var guest = guestSelect.value;
-                if (!region && !guest) {
-                    previewBox.classList.remove('active');
-                    return;
-                }
                 previewBox.classList.add('active');
                 var regionLabel = region ? '[' + region + ' 기준] ' : '[수도권 기준] ';
 
                 if (guest === '무빈소(조용한가족장)' || guest === '조문객 없음') {
-                    previewType.textContent = regionLabel + '추천: 별길 무빈소장례 (패키지 또는 DIY 맞춤)';
-                    previewPrice.textContent = '상조 비용 149만 원 (맞춤 선택 시 자유 설계)';
-                    previewDesc.textContent = '빈소 대관료·식대 없이 안치실과 입관식 중심으로 진행되어 총 장례비용을 대폭 절감할 수 있습니다.';
+                    previewType.textContent = regionLabel + '추천: 별길 무빈소장례 (패키지 149만 원 / DIY 145만 원~)';
+                    previewPrice.textContent = '상조 149만 원 · 시설 실비 포함 총 약 230만~275만 원 선';
+                    previewDesc.textContent = '빈소 대관료·식대 없이 안치실과 생화 꽃관 입관식 중심으로 진행되어 총 장례비용을 대폭 절감할 수 있습니다.';
                 } else if (guest === '50명내외(가족중심장례)' || guest === '50명 미만') {
                     previewType.textContent = regionLabel + '추천: 소규모 가족장 / 별길 맞춤 일반장';
-                    previewPrice.textContent = '맞춤형 설계(199만 원 기준 가감) 또는 패키지 공제 정산';
+                    previewPrice.textContent = '맞춤형 설계 199만 원~ (또는 일반장 259만 원 미사용 100% 공제)';
                     previewDesc.textContent = '소규모 조문객에 맞춰 불필요한 접객도우미나 상복을 빼고 실속 있게 진행하실 수 있습니다.';
                 } else if (guest === '100명내외(소규모장례)' || guest === '200명내외(중규모장례)' || guest === '300명이상(대규모장례)') {
                     previewType.textContent = regionLabel + '추천: 별길 일반장 패키지 (259만 원 · 미사용 품목 100% 공제)';
                     previewPrice.textContent = '상조 정가 259만 원 (미사용 항목 현금 차감 보장)';
                     previewDesc.textContent = '수도권(서울·경기·인천) 희망 장례식장 빈소 섭외부터 화장장 예약까지 전담 장례지도사가 동행합니다.';
                 } else {
-                    previewType.textContent = regionLabel + '수도권(서울·경기·인천) 100% 후불제 맞춤 견적';
-                    previewPrice.textContent = '무빈소 149만 원 / 일반장 259만 원 (조립형 DIY 선택 가능)';
-                    previewDesc.textContent = '예상 조문객 수를 선택하시면 우리 가족에게 가장 알맞은 상품과 예상 비용을 즉시 확인하실 수 있습니다.';
+                    previewType.textContent = regionLabel + '100% 후불제 맞춤 견적 & 즉시 안내';
+                    previewPrice.textContent = '무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원';
+                    previewDesc.textContent = '조건과 궁금한 점을 선택하시면 맞춤 안내가 바로 표시되며, 아래 버튼으로 24시간 전담 장례지도사와 즉시 통화하실 수 있습니다.';
                 }
+                renderGuides();
             }
 
             if (regionSelect) regionSelect.addEventListener('change', updatePreview);
             if (guestSelect) guestSelect.addEventListener('change', updatePreview);
+            for (var i = 0; i < statusRadios.length; i++) {
+                statusRadios[i].addEventListener('change', renderGuides);
+            }
+            for (var j = 0; j < questionChecks.length; j++) {
+                questionChecks[j].addEventListener('change', renderGuides);
+            }
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function() {
+                    var region = regionSelect && regionSelect.value ? regionSelect.value : '수도권(미선택)';
+                    var guest = guestSelect && guestSelect.value ? guestSelect.value : '미선택';
+                    var status = getSelectedStatus() || '미선택';
+                    var qs = getSelectedQuestions().map(function(k) { return QUESTION_GUIDE[k] ? QUESTION_GUIDE[k].label : k; });
+                    var summary = [
+                        '[별길상조 상담 요약]',
+                        '- 지역: ' + region,
+                        '- 조문객 규모: ' + guest,
+                        '- 현재 상황: ' + status,
+                        '- 궁금한 점: ' + (qs.length ? qs.join(', ') : '전체 견적 안내'),
+                        '- 안내 요약: ' + (previewPrice ? previewPrice.textContent : ''),
+                        '- 24시 전화: 1844-2241'
+                    ].join('\n');
+
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(summary).then(function() {
+                            var orig = copyBtn.textContent;
+                            copyBtn.textContent = '✓ 복사 완료 (1844-2241)';
+                            setTimeout(function() { copyBtn.textContent = orig; }, 2000);
+                        }).catch(function() {
+                            alert(summary);
+                        });
+                    } else {
+                        alert(summary);
+                    }
+                });
+            }
         })();
 
         function openProductModal(src, title) {
@@ -5242,138 +5476,45 @@
          ============================================================ -->
     <script>
     (function() {
-        // 폼 제출 상태 플래그 (초기 iframe 로드 시 alert 방지용)
-        let submitted = false;
-
-        // DOM 요소 참조
-        const form = document.getElementById('customEstimateForm');
-        const submitBtn = form.querySelector('.estimate-btn');
-        const privacyCheckbox = document.getElementById('privacyAgree');
-        const phoneInput = form.querySelector('input[type="tel"]');
-        const originalBtnText = submitBtn.textContent;
-
-        // 연락처 입력 시 자동 하이픈 포맷팅 (예: 010-1234-5678)
-        if (phoneInput) {
-            phoneInput.addEventListener('input', function(e) {
-                var digits = e.target.value.replace(/[^0-9]/g, '').slice(0, 11);
-                if (digits.length <= 3) {
-                    e.target.value = digits;
-                } else if (digits.length <= 7) {
-                    e.target.value = digits.slice(0, 3) + '-' + digits.slice(3);
-                } else {
-                    e.target.value = digits.slice(0, 3) + '-' + digits.slice(3, digits.length - 4) + '-' + digits.slice(digits.length - 4);
-                }
-            });
-        }
-
-        // 폼 제출 이벤트 핸들러
-        form.addEventListener('submit', function(e) {
-            // 개인정보 동의 체크 확인
-            if (!privacyCheckbox.checked) {
-                e.preventDefault(); // 폼 제출 중단
-                alert('개인정보 수집 및 이용에 동의해주세요.');
-                privacyCheckbox.focus();
-                return false;
-            }
-
-            submitted = true;
-            // 버튼 상태 변경: 전송 중 표시
-            submitBtn.textContent = '전송 중...';
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.7';
-        });
-
-        // hidden iframe 로드 완료 시 호출되는 콜백
-        // Google Form 제출 완료 후 실행됨
-        var hiddenIframe = document.getElementById('hidden_iframe');
-        if (hiddenIframe) {
-            hiddenIframe.addEventListener('load', function() {
-                if (submitted) {
-                    // 성공 상태 표시
-                    submitBtn.textContent = '신청 완료!';
-                    submitBtn.style.background = '#28a745';
-
-                    // 0.5초 후 완료 알림 및 폼 초기화
-                    setTimeout(function() {
-                        alert('견적 상담 신청이 완료되었습니다.\n빠른 시간 내에 연락드리겠습니다.');
-                        // 폼 초기화
-                        form.reset();
-                        // 버튼 원래 상태로 복원
-                        submitBtn.textContent = originalBtnText;
-                        submitBtn.disabled = false;
-                        submitBtn.style.opacity = '1';
-                        submitBtn.style.background = '';
-                        submitted = false;
-                    }, 500);
-                }
-            });
-        }
-
         // ========================================
-        // 개인정보 동의 모달 제어
+        // 개인정보 동의 모달 제어 (외부 링크 등 예비 모달 안전 처리)
         // ========================================
         const modal = document.getElementById('privacyModal');
         const modalOpenBtn = document.getElementById('privacyModalOpen');
         const modalCloseBtn = document.getElementById('privacyModalClose');
         const modalConfirmBtn = document.getElementById('privacyModalConfirm');
+        if (!modal || !modalOpenBtn) return;
 
-        // 모달 열기 전 포커스 저장용 변수
         let lastFocusedElement = null;
 
-        // 모달 열기
         modalOpenBtn.addEventListener('click', function(e) {
             e.preventDefault();
-            lastFocusedElement = document.activeElement; // 현재 포커스 저장
+            lastFocusedElement = document.activeElement;
             modal.classList.add('show');
             modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden'; // 배경 스크롤 방지
-            modalCloseBtn.focus(); // 모달 열리면 닫기 버튼에 포커스
+            document.body.style.overflow = 'hidden';
+            if (modalCloseBtn) modalCloseBtn.focus();
         });
 
-        // 모달 닫기 함수 (공통)
         function closeModal() {
             modal.classList.remove('show');
             modal.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
             if (lastFocusedElement) {
-                lastFocusedElement.focus(); // 이전 포커스 복원
+                lastFocusedElement.focus();
             }
         }
 
-        // 모달 닫기 (X 버튼)
-        modalCloseBtn.addEventListener('click', closeModal);
+        if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+        if (modalConfirmBtn) modalConfirmBtn.addEventListener('click', closeModal);
 
-        // 모달 닫기 (확인 버튼)
-        modalConfirmBtn.addEventListener('click', closeModal);
-
-        // 모달 외부 클릭 시 닫기
         modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                closeModal();
-            }
+            if (e.target === modal) closeModal();
         });
 
-        // ESC 키로 모달 닫기
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && modal.classList.contains('show')) {
                 closeModal();
-            }
-        });
-
-        // 포커스 트랩: 모달 내부에서만 Tab 이동
-        modal.addEventListener('keydown', function(e) {
-            if (e.key === 'Tab' && modal.classList.contains('show')) {
-                const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-                const firstElement = focusableElements[0];
-                const lastElement = focusableElements[focusableElements.length - 1];
-
-                if (e.shiftKey && document.activeElement === firstElement) {
-                    e.preventDefault();
-                    lastElement.focus();
-                } else if (!e.shiftKey && document.activeElement === lastElement) {
-                    e.preventDefault();
-                    firstElement.focus();
-                }
             }
         });
     })();
