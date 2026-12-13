@@ -7,37 +7,45 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-    
+
     <!-- 1. 메인 홈페이지 -->
     <url>
         <loc>https://www.byeolgil.co.kr/</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
-    
-    <!-- 2. 무빈소 장례 완벽 가이드 -->
+
+    <!-- 2. 정직하고 합리적인 상조회사 선택 기준 & 선불·후불 비교 가이드 -->
     <url>
-        <loc>https://www.byeolgil.co.kr/no-binso.html</loc>
-        <lastmod>2026-11-20</lastmod>
+        <loc>https://www.byeolgil.co.kr/honest-guide.html</loc>
+        <lastmod>2026-12-13</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.9</priority>
     </url>
-    
-    <!-- 3. 이용약관 -->
+
+    <!-- 3. 무빈소 장례 완벽 가이드 -->
+    <url>
+        <loc>https://www.byeolgil.co.kr/no-binso.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- 4. 이용약관 -->
     <url>
         <loc>https://www.byeolgil.co.kr/terms.html</loc>
         <lastmod>2026-11-20</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
-    
-    <!-- 4. 개인정보처리방침 -->
+
+    <!-- 5. 개인정보처리방침 -->
     <url>
         <loc>https://www.byeolgil.co.kr/privacy.html</loc>
         <lastmod>2026-11-20</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
     </url>
-    
+
 </urlset>

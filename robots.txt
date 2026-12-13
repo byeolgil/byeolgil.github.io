@@ -1,6 +1,6 @@
 # ============================================================
 # 별길상조 - robots.txt
-# 검색엔진 크롤러 접근 규칙 설정
+# 검색엔진 및 AI 검색 크롤러 접근 규칙 설정
 # ============================================================
 
 # 모든 검색엔진 크롤러 허용
@@ -13,12 +13,19 @@ Disallow: /404.html
 # 사이트맵 위치
 Sitemap: https://www.byeolgil.co.kr/sitemap.xml
 
+# AI 요약 문서 (LLMs.txt): https://www.byeolgil.co.kr/llms.txt
+
 # ============================================================
 # 주요 검색엔진별 설정
 # ============================================================
 
-# Google
+# Google Search
 User-agent: Googlebot
+Allow: /
+Disallow: /404.html
+
+# Google AI (Gemini Grounding / AI Overviews)
+User-agent: Google-Extended
 Allow: /
 Disallow: /404.html
 
@@ -34,5 +41,29 @@ Disallow: /404.html
 
 # Bing
 User-agent: Bingbot
+Allow: /
+Disallow: /404.html
+
+# ============================================================
+# 주요 AI 검색 엔진 크롤러 허용
+# ============================================================
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /404.html
