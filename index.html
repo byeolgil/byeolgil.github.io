@@ -2112,26 +2112,53 @@
         .naver-review-link {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            padding: 22px 44px;
+            justify-content: center;
+            gap: 24px;
+            padding: 44px 88px;
+            max-width: 100%;
             background: #03C75A;
             color: #ffffff;
             text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.4rem;
-            font-weight: 600;
+            border-radius: 999px;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
             transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
-            box-shadow: 0 4px 15px rgba(3, 199, 90, 0.3);
+            box-shadow: 0 8px 28px rgba(3, 199, 90, 0.35);
         }
 
         .naver-review-link:hover {
             background: #02b350;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(3, 199, 90, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 34px rgba(3, 199, 90, 0.45);
         }
 
         .naver-review-link svg {
+            width: 60px;
+            height: 60px;
             flex-shrink: 0;
+        }
+
+        .naver-review-arrow {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .naver-review-link {
+                width: 100%;
+                max-width: 440px;
+                gap: 14px;
+                padding: 32px 24px;
+                font-size: clamp(1.55rem, 6.5vw, 2.15rem);
+            }
+            .naver-review-link svg {
+                width: 38px;
+                height: 38px;
+            }
+            .naver-review-arrow {
+                font-size: 2rem;
+            }
         }
 
         .contact-section {
@@ -5005,11 +5032,11 @@
            rel="noopener noreferrer"
            class="naver-review-link"
            aria-label="네이버 블로그에서 고객 후기 더보기">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
                 <path d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z" fill="#ffffff"/>
             </svg>
             별길상조 후기보기
-            <span style="font-size: 1.5rem;">→</span>
+            <span class="naver-review-arrow">→</span>
         </a>
     </div>
 
