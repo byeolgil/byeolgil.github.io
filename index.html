@@ -3459,6 +3459,117 @@
                 text-align: center;
             }
         }
+
+        /* 메인 선불 vs 후불 비교표 및 가이드 허브 */
+        .main-compare-block {
+            margin-top: 38px;
+        }
+        .main-compare-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .main-compare-sub {
+            font-size: 0.94rem;
+            color: var(--text-gray);
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .main-compare-wrap {
+            overflow-x: auto;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(22, 36, 71, 0.05);
+        }
+        table.main-compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+            text-align: left;
+        }
+        table.main-compare-table th,
+        table.main-compare-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+        table.main-compare-table thead th {
+            background: var(--primary-color);
+            color: #ffffff;
+            font-weight: 700;
+        }
+        table.main-compare-table thead th.highlight-col {
+            background: #243866;
+            color: #f3d9a4;
+        }
+        table.main-compare-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        table.main-compare-table td.col-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            background: #f8fafc;
+            width: 24%;
+        }
+        table.main-compare-table td.col-good {
+            font-weight: 600;
+            color: var(--primary-color);
+            background: #fbfdff;
+        }
+        .guide-hub-grid {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .guide-hub-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px 22px;
+            text-align: left;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(22, 36, 71, 0.04);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .guide-hub-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+        .guide-hub-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        .guide-hub-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+        .guide-hub-desc {
+            font-size: 0.87rem;
+            color: var(--text-gray);
+            line-height: 1.55;
+        }
+        .guide-hub-more {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        @media (max-width: 900px) {
+            .guide-hub-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -4454,15 +4565,75 @@
                 </div>
             </div>
 
-            <!-- 합리적이고 정직한 상조 선택 가이드 연계 배너 -->
-            <div style="margin-top: 32px; background: #ffffff; border: 1.5px solid var(--border-color); border-radius: 14px; padding: 22px 26px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; box-shadow: 0 4px 14px rgba(22, 36, 71, 0.05);">
-                <div style="text-align: left;">
-                    <div style="font-size: 0.82rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 4px;">투명 장례 소비자 가이드</div>
-                    <div style="font-size: 1.05rem; font-weight: 700; color: var(--primary-color);">합리적이고 정직한 상조회사 고르는 5가지 기준 &amp; 선불·후불 비교표</div>
-                    <div style="font-size: 0.9rem; color: var(--text-gray); margin-top: 2px;">품목 단가 공개 여부, 미사용 100% 공제, 실제 정산 영수증 사례까지 한눈에 확인해 보세요.</div>
+            <!-- 한눈에 보는 선불식 상조 vs 별길상조 100% 후불제 비교표 -->
+            <div class="main-compare-block">
+                <h3 class="main-compare-title">한눈에 보는 선불식 상조 vs 별길상조 100% 후불제 비교</h3>
+                <p class="main-compare-sub">사전 가입비·폐업 리스크·미사용 품목 정산 방식까지 객관적으로 비교해 보세요</p>
+                <div class="main-compare-wrap">
+                    <table class="main-compare-table">
+                        <thead>
+                            <tr>
+                                <th>비교 항목</th>
+                                <th>일반 선불식 상조</th>
+                                <th class="highlight-col">별길상조 (100% 후불제)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="col-label">사전 가입비 · 월납입금</td>
+                                <td>매월 3~5만 원대 5~10년 장기 납입</td>
+                                <td class="col-good">0원 (사전 가입 없이 임종 시 즉시 이용)</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">폐업 · 중도해지 위약금</td>
+                                <td>중도 해지 시 원금 손실 및 폐업 리스크</td>
+                                <td class="col-good">없음 (장례 종료 후 발인 전 명세서 대조 정산)</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">대표 상품 정찰가</td>
+                                <td>통상 360만 ~ 550만 원대</td>
+                                <td class="col-good">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">미사용 품목 정산</td>
+                                <td>패키지 일괄 청구 또는 타 품목 대체 유도</td>
+                                <td class="col-good">공개 단가표 기준 100% 현금 차감 (강매·노잣돈 Zero)</td>
+                            </tr>
+                            <tr>
+                                <td class="col-label">서비스 특화 권역</td>
+                                <td>전국 위탁·하청 혼합 운영 사례 다수</td>
+                                <td class="col-good">서울·경기·인천 수도권 전담 24시간 1~2시간 내 출동</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <a href="honest-guide.html" style="display: inline-block; background: var(--primary-color); color: #ffffff; padding: 11px 22px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.92rem; white-space: nowrap;">
-                    상조 선택 가이드 보기 →
+            </div>
+
+            <!-- 소비자 장례 가이드 허브 (3종 연계) -->
+            <div class="guide-hub-grid" aria-label="투명 장례 소비자 가이드">
+                <a href="honest-guide.html" class="guide-hub-card">
+                    <div>
+                        <div class="guide-hub-tag">상조 비교 가이드</div>
+                        <div class="guide-hub-title">정직한 상조회사 고르는 5가지 기준 &amp; 선불·후불 비교</div>
+                        <p class="guide-hub-desc">단가 공개 여부, 미사용 100% 공제, 실제 정산 영수증 사례까지 한눈에 확인하세요.</p>
+                    </div>
+                    <span class="guide-hub-more">가이드 자세히 보기 →</span>
+                </a>
+                <a href="family-funeral.html" class="guide-hub-card">
+                    <div>
+                        <div class="guide-hub-tag">가족장 실속 가이드</div>
+                        <div class="guide-hub-title">수도권 가족장 비용·절차 총정리 (조문객 20~50인)</div>
+                        <p class="guide-hub-desc">무빈소·맞춤 가족장·3일 일반장 총예산 비교와 비용 거품 줄이는 4가지 실전 팁.</p>
+                    </div>
+                    <span class="guide-hub-more">가족장 가이드 보기 →</span>
+                </a>
+                <a href="crematorium-guide.html" class="guide-hub-card">
+                    <div>
+                        <div class="guide-hub-tag">수도권 화장장 안내</div>
+                        <div class="guide-hub-title">서울·경기·인천 7대 공설 화장장 관내·관외 요금표</div>
+                        <p class="guide-hub-desc">서울추모공원·벽제·인천·수원·성남·함백산·용인 요금 비교, e하늘 예약 및 감면 서류.</p>
+                    </div>
+                    <span class="guide-hub-more">화장장 요금표 보기 →</span>
                 </a>
             </div>
         </div>
@@ -4933,8 +5104,9 @@
                     <ul>
                         <li><a href="honest-guide.html">상조 선택 가이드</a></li>
                         <li><a href="no-binso.html">무빈소 장례안내</a></li>
+                        <li><a href="family-funeral.html">수도권 가족장 가이드</a></li>
+                        <li><a href="crematorium-guide.html">수도권 화장장 안내</a></li>
                         <li><a href="#estimate">장례 견적</a></li>
-                        <li><a href="#services">서비스 안내</a></li>
                         <li><a href="#products">상품 안내</a></li>
                         <li><a href="#gallery">장례후기</a></li>
                     </ul>

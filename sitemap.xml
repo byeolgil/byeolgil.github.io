@@ -32,7 +32,23 @@
         <priority>0.9</priority>
     </url>
 
-    <!-- 4. 이용약관 -->
+    <!-- 4. 수도권 소규모 가족장 비용·절차 가이드 -->
+    <url>
+        <loc>https://www.byeolgil.co.kr/family-funeral.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- 5. 수도권 공설 화장장 7대 요금·예약 가이드 -->
+    <url>
+        <loc>https://www.byeolgil.co.kr/crematorium-guide.html</loc>
+        <lastmod>2026-12-13</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+
+    <!-- 6. 이용약관 -->
     <url>
         <loc>https://www.byeolgil.co.kr/terms.html</loc>
         <lastmod>2026-11-20</lastmod>
@@ -40,7 +56,7 @@
         <priority>0.3</priority>
     </url>
 
-    <!-- 5. 개인정보처리방침 -->
+    <!-- 7. 개인정보처리방침 -->
     <url>
         <loc>https://www.byeolgil.co.kr/privacy.html</loc>
         <lastmod>2026-11-20</lastmod>
