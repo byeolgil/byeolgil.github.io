@@ -210,8 +210,10 @@
             transition: color 0.2s;
         }
 
-        .header-nav a:hover {
+        .header-nav a:hover,
+        .header-nav a.active {
             color: var(--primary-color);
+            font-weight: 700;
         }
 
         .header-phone {
@@ -853,12 +855,13 @@
                 <span><span class="highlight">별</span>길상조</span>
             </a>
 
-            <nav class="header-nav">
-                <a href="index.html#estimate">장례견적</a>
+            <nav class="header-nav" aria-label="상단 메뉴">
+                <a href="index.html">홈</a>
+                <a href="index.html#products">상품·견적</a>
+                <a href="no-binso.html" class="active" aria-current="page">무빈소 안내</a>
+                <a href="family-funeral.html">가족장 가이드</a>
+                <a href="crematorium-guide.html">수도권 화장장</a>
                 <a href="honest-guide.html">상조 선택 가이드</a>
-                <a href="no-binso.html" style="color: var(--primary-color); font-weight: 700;">무빈소 장례안내</a>
-                <a href="index.html#products">가족장 안내</a>
-                <a href="index.html#gallery">장례후기</a>
             </nav>
 
             <a href="tel:1844-2241" class="header-phone">

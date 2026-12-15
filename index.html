@@ -3744,6 +3744,644 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ========================================
+           방문자 정보 탐색성·가독성 강화 UI (2026-12)
+           - 큰 글씨 모드(시니어 가독성)
+           - 상단 가이드 드롭다운 및 현재 위치 강조(Scroll-spy)
+           - 히어로 하단 상황별 빠른 진입 카드 3선
+           - 상품 1분 요약 카드 + 총비용 구조도 + DIY 아코디언
+           - 갤러리 수동 제어 + FAQ 카테고리 필터
+           ======================================== */
+        html.large-font {
+            font-size: 18px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .font-size-toggle {
+            background: #f8fafc;
+            color: var(--primary-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .font-size-toggle:hover,
+        .font-size-toggle.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        nav a.nav-active {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+        }
+
+        nav a.nav-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2.5px;
+            border-radius: 2px;
+            background: var(--secondary-color);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-btn {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            font-family: inherit;
+            padding: 4px 0;
+        }
+
+        .nav-dropdown-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 240px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+            padding: 8px;
+            z-index: 1200;
+        }
+
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown:focus-within .nav-dropdown-menu,
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-dropdown-menu a {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: normal;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .nav-dropdown-menu a small {
+            font-weight: 400;
+            font-size: 0.77rem;
+            color: var(--text-gray);
+        }
+
+        .nav-dropdown-menu a:hover {
+            background: #f1f5f9;
+            color: var(--primary-color);
+        }
+
+        /* 히어로 하단 상황별 빠른 진입 바 */
+        .hero {
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quick-start-bar {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .quick-start-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .quick-start-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px 20px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(22, 36, 71, 0.05);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            text-align: left;
+        }
+
+        .quick-start-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 22px rgba(22, 36, 71, 0.1);
+        }
+
+        .quick-start-card.urgent {
+            border-color: rgba(176, 137, 70, 0.6);
+            background: linear-gradient(135deg, #fffdf7 0%, #ffffff 100%);
+        }
+
+        .quick-start-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .quick-start-card.urgent .quick-start-tag {
+            color: #9a6b1f;
+        }
+
+        .quick-start-title {
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.35;
+            word-break: keep-all;
+        }
+
+        .quick-start-desc {
+            font-size: 0.86rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+            word-break: keep-all;
+        }
+
+        .quick-start-link {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 2px;
+        }
+
+        /* 상품 섹션 1분 요약 카드 3종 */
+        .product-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 24px 0 28px;
+        }
+
+        .product-summary-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            position: relative;
+        }
+
+        .product-summary-card.featured {
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 8px 24px rgba(22, 36, 71, 0.1);
+        }
+
+        .summary-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .summary-target {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-gray);
+        }
+
+        .summary-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        .summary-price {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: -0.02em;
+            margin: 4px 0 2px;
+        }
+
+        .summary-price small {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .summary-points {
+            list-style: none;
+            padding: 12px 0 0;
+            margin: 0;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .summary-points li {
+            padding-left: 16px;
+            position: relative;
+            word-break: keep-all;
+        }
+
+        .summary-points li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: 800;
+        }
+
+        .summary-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .summary-btn-primary {
+            flex: 1;
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .summary-btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .summary-btn-sub {
+            background: var(--background-warm);
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .summary-btn-sub:hover {
+            border-color: var(--primary-color);
+            background: #eef3f9;
+        }
+
+        /* 총 장례비용 구조 시각화 배너 */
+        .total-cost-breakdown {
+            background: #ffffff;
+            border: 1.5px solid #dbe4f0;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin: 0 0 28px;
+            box-shadow: 0 4px 14px rgba(22, 36, 71, 0.04);
+        }
+
+        .total-cost-heading {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 14px;
+            text-align: center;
+            word-break: keep-all;
+        }
+
+        .total-cost-flow {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .total-cost-box {
+            background: var(--background-warm);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .total-cost-box.result {
+            background: linear-gradient(135deg, #162447 0%, #243866 100%);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .total-cost-box .tc-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 4px;
+        }
+
+        .total-cost-box.result .tc-label {
+            color: #f3d599;
+        }
+
+        .total-cost-box .tc-main {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .total-cost-box.result .tc-main {
+            color: #ffffff;
+        }
+
+        .total-cost-box .tc-sub {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+            line-height: 1.45;
+            word-break: keep-all;
+        }
+
+        .total-cost-box.result .tc-sub {
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .total-cost-op {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+
+        /* DIY 품목 단가표 접기/펼치기 아코디언 */
+        .diy-accordion {
+            margin: 12px 0 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .diy-accordion > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            background: #f8fafc;
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 0.94rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .diy-accordion > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .diy-accordion > summary:hover {
+            background: #eef3f9;
+        }
+
+        .diy-accordion > summary::after {
+            content: '단가표 열기 ▾';
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: var(--primary-color);
+            padding: 5px 11px;
+            border-radius: 20px;
+            flex-shrink: 0;
+        }
+
+        .diy-accordion[open] > summary {
+            border-bottom: 1px solid var(--border-color);
+            background: #eef3f9;
+        }
+
+        .diy-accordion[open] > summary::after {
+            content: '단가표 접기 ▴';
+            background: var(--text-gray);
+        }
+
+        .diy-accordion .product-table-wrap {
+            margin-top: 0;
+            border: none;
+            border-radius: 0;
+        }
+
+        /* 가이드 허브 4열 대응 */
+        .guide-hub-grid.guide-hub-4 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* 갤러리 수동 제어 바 */
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-ctrl-btn {
+            background: #ffffff;
+            color: var(--primary-color);
+            border: 1.5px solid var(--border-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .gallery-ctrl-btn:hover,
+        .gallery-ctrl-btn.paused {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        /* FAQ 카테고리 필터 */
+        .faq-filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .faq-filter-btn {
+            background: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-color);
+            border-radius: 25px;
+            padding: 8px 16px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .faq-filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .faq-filter-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .faq-item-main.is-hidden {
+            display: none;
+        }
+
+        @media (max-width: 968px) {
+            .font-size-toggle {
+                padding: 5px 10px;
+                font-size: 0.78rem;
+            }
+
+            .nav-dropdown {
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-dropdown-btn {
+                display: none;
+            }
+
+            .nav-dropdown-menu {
+                display: flex !important;
+                position: static;
+                transform: none;
+                min-width: auto;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                flex-direction: row;
+                gap: 6px;
+            }
+
+            .nav-dropdown-menu a {
+                display: inline-block;
+                padding: 5px 12px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                border-radius: 20px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                white-space: nowrap;
+            }
+
+            .nav-dropdown-menu a small {
+                display: none;
+            }
+
+            nav a.nav-active::after {
+                display: none;
+            }
+
+            nav a.nav-active {
+                background: var(--primary-color);
+                color: #ffffff;
+                border-color: var(--primary-color);
+            }
+
+            header nav {
+                position: relative;
+                -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+                mask-image: linear-gradient(to right, #000 90%, transparent 100%);
+            }
+
+            .quick-start-grid,
+            .product-summary-grid,
+            .guide-hub-grid.guide-hub-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .total-cost-flow {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+
+            .total-cost-op {
+                font-size: 1.1rem;
+                line-height: 1;
+            }
+        }
     </style>
 </head>
 <body>
@@ -3758,29 +4396,39 @@
          헤더 (Header)
          - 상단 고정 네비게이션 바
          - 로고: 클릭 시 페이지 최상단으로 이동
-         - 네비게이션: 각 섹션으로 스크롤 이동 (앵커 링크)
-         - CTA 버튼: 전화 연결 (tel: 프로토콜)
+         - 네비게이션: 핵심 섹션 앵커 + 4대 장례 가이드 드롭다운
+         - 시니어 가독성 큰 글씨 토글 + 24시간 전화 연결
          ============================================================ -->
     <header role="banner">
         <div class="header-container">
             <!-- 로고 영역: 이미지 + 텍스트 -->
             <a href="#" class="logo" aria-label="별길상조 홈"><img src="images/6.png" alt="별길상조 로고" style="height: 50px; margin-right: 12px;"><span class="logo-text"><span class="highlight">별</span>길상조</span></a>
 
-            <!-- 전화번호 -->
-            <a href="tel:1844-2241" class="header-phone" aria-label="전화 상담">
-                📞 1844-2241
-            </a>
+            <!-- 전화번호 + 큰 글씨 토글 -->
+            <div class="header-actions">
+                <button type="button" class="font-size-toggle" id="fontSizeToggle" aria-pressed="false" title="글자 크기 크게 보기">가+ 큰글씨</button>
+                <a href="tel:1844-2241" class="header-phone" aria-label="전화 상담">
+                    📞 1844-2241
+                </a>
+            </div>
 
-            <!-- 메인 네비게이션: 각 섹션 앵커 링크 -->
+            <!-- 메인 네비게이션: 핵심 섹션 + 장례 가이드 드롭다운 -->
             <nav role="navigation" aria-label="메인 메뉴">
                 <ul>
-                    <li><a href="no-binso.html" style="color: var(--secondary-color); font-weight: 700;">무빈소안내</a></li>
-                    <li><a href="honest-guide.html">상조 선택 가이드</a></li>
-                    <li><a href="#estimate">장례견적</a></li>
-                    <li><a href="#products">상품안내</a></li>
-                    <li><a href="#promise">별길의 약속</a></li>
-                    <li><a href="#gallery">장례후기</a></li>
-                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#products" data-nav-section="products">상품·가격</a></li>
+                    <li><a href="#estimate" data-nav-section="estimate">간편견적</a></li>
+                    <li class="nav-dropdown" id="guideDropdown">
+                        <button type="button" class="nav-dropdown-btn" id="guideDropdownBtn" aria-expanded="false" aria-haspopup="true">장례 가이드 ▾</button>
+                        <div class="nav-dropdown-menu" role="menu">
+                            <a href="no-binso.html" role="menuitem">무빈소 장례 안내<small>빈소 없는 실속 장례 절차·총비용</small></a>
+                            <a href="family-funeral.html" role="menuitem">수도권 가족장 가이드<small>20~50인 소규모 가족장 예산 비교</small></a>
+                            <a href="crematorium-guide.html" role="menuitem">수도권 화장장 요금표<small>서울·경기·인천 7대 공설 화장장</small></a>
+                            <a href="honest-guide.html" role="menuitem">상조 선택 가이드<small>선불·후불 비교 &amp; 정직한 상조 기준</small></a>
+                        </div>
+                    </li>
+                    <li><a href="#promise" data-nav-section="promise">별길의 약속</a></li>
+                    <li><a href="#gallery" data-nav-section="gallery">장례후기</a></li>
+                    <li><a href="#faq" data-nav-section="faq">FAQ</a></li>
                 </ul>
             </nav>
 
@@ -3800,10 +4448,7 @@
 
     <!-- ============================================================
          히어로 섹션 (Hero Section)
-         - 페이지 첫 화면에 보이는 메인 비주얼 영역
-         - 좌측: 헤드라인, 서브카피, CTA 버튼
-         - 우측: 대표 이미지
-         - CTA 버튼 클릭 시 견적 폼으로 스크롤
+         - 페이지 첫 화면에 보이는 메인 비주얼 영역 + 상황별 빠른 진입 3카드
          ============================================================ -->
     <section class="hero" aria-label="메인 배너">
         <div class="hero-container">
@@ -3811,9 +4456,9 @@
             <div class="hero-content">
                 <div class="hero-badge">서울·경기·인천 수도권 전문 100% 후불제 상조</div>
                 <h1>서울·경기·인천 수도권 전지역<br><span>정직한 후불상조</span> 별길상조</h1>
-                <p>선입금·월납입금 0원, 장례 후 확인 정산하는 수도권 대표 후불제 상조.<br>무빈소·가족장부터 일반 장례까지 24시간 1~2시간 내 신속 출동합니다.</p>
+                <p>선입금·월납입금 0원, 장례 후 확인 정산하는 수도권 대표 후불제 상조.<br>무빈소 <strong>145만~149만 원</strong> · 맞춤 가족장 <strong>199만 원~</strong> · 3일 일반장 <strong>259만 원</strong>.</p>
                 <div class="hero-cta-group">
-                    <a href="#estimate" class="hero-btn">무료견적</a>
+                    <a href="#products" class="hero-btn">상품·가격 한눈에 보기</a>
                     <a href="tel:1844-2241" class="hero-btn hero-btn-secondary">긴급출동 1844-2241</a>
                 </div>
             </div>
@@ -3822,197 +4467,35 @@
                 <img src="images/hero_main.jpg" alt="별길상조 전문 장례지도사와 유가족의 따뜻한 맞춤형 상담">
             </div>
         </div>
-    </section>
 
-    <!-- ============================================================
-         견적 섹션 (Estimate Section)
-         - 장례 비용 견적 신청 폼
-         - Google Form과 연동 (hidden iframe 방식)
-         - 폼 제출 시 Google Sheets에 데이터 저장
-
-         [Google Form Entry ID 매핑]
-         - entry.1488250226: 지역 (서울·경기도·인천·수도권)
-         - entry.1973785854: 예상 조문객 수
-         - entry.127725604: 현재 상황 (라디오 버튼)
-         - entry.1752863055: 성함
-         - entry.1666073132: 연락처
-         ============================================================ -->
-    <section class="estimate-section" id="estimate">
-        <div class="estimate-container">
-            <h2 class="section-title">수도권(서울·경기·인천) 장례 비용 견적</h2>
-            <p class="section-subtitle">이메일·개인정보 입력 없이 조건과 궁금한 점을 선택하시면 즉시 안내를 확인하고 바로 전화 연결하실 수 있습니다</p>
-
-            <!-- 임종 직후 긴급 행동 요령 배너 -->
-            <div class="urgent-guide-banner">
-                <h3><span class="capsule-badge gold">긴급 안내</span> 임종 직후(병원·자택)이신가요? 장례식장 출발 전 먼저 연락주세요</h3>
-                <p>
-                    병원 영안실이나 사설 구급차와 먼저 계약하시면 불필요한 이송비와 높은 빈소 비용이 발생할 수 있습니다.<br>
-                    <strong>별길상조(<a href="tel:1844-2241" style="color: var(--primary-color); font-weight: 800; text-decoration: underline;">1844-2241</a>)</strong>로 먼저 전화주시면 <strong>서울·경기·인천 전지역 관내 이송 지원, 화장장 골든타임 예약, 장례식장 빈소 섭외</strong>까지 즉시 해결해 드립니다.
-                </p>
-            </div>
-
-            <div class="estimate-form" id="customEstimateForm">
-                <!-- 첫 번째 행: 지역, 예상 조문객 수 -->
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="estRegionSelect">장례 지역 (수도권 전용)</label>
-                        <select id="estRegionSelect">
-                            <option value="">선택하세요</option>
-                            <option value="서울특별시">서울특별시 (25개 구 전역)</option>
-                            <option value="경기도">경기도 (전지역 1~2시간 출동)</option>
-                            <option value="인천광역시">인천광역시 (전지역 1~2시간 출동)</option>
-                        </select>
+        <!-- 상황별 빠른 진입 카드 3선 -->
+        <div class="quick-start-bar" aria-label="상황별 빠른 안내">
+            <div class="quick-start-label">어떤 정보가 필요하신가요? 상황에 맞는 안내로 바로 이동하세요.</div>
+            <div class="quick-start-grid">
+                <a href="#estimate" class="quick-start-card urgent">
+                    <div>
+                        <span class="quick-start-tag">🚨 임종 직후 · 긴급 상황</span>
+                        <div class="quick-start-title">병원·자택 임종 직후이신가요?</div>
+                        <p class="quick-start-desc">장례식장 출발 전 먼저 연락하시면 관내 이송·빈소 섭외·화장장 예약까지 즉시 지원합니다.</p>
                     </div>
-                    <div class="form-group">
-                        <label for="estGuestSelect">예상 조문객 수</label>
-                        <select id="estGuestSelect">
-                            <option value="">선택하세요</option>
-                            <option value="무빈소(조용한가족장)">무빈소 (조용한 가족장)</option>
-                            <option value="50명내외(가족중심장례)">50명 내외 (가족중심장례)</option>
-                            <option value="100명내외(소규모장례)">100명 내외 (소규모장례)</option>
-                            <option value="200명내외(중규모장례)">200명 내외 (중규모장례)</option>
-                            <option value="300명이상(대규모장례)">300명 이상 (대규모장례)</option>
-                        </select>
+                    <span class="quick-start-link">긴급 행동요령 &amp; 즉시 상담 →</span>
+                </a>
+                <a href="#products" class="quick-start-card">
+                    <div>
+                        <span class="quick-start-tag">💰 상품 · 비용 비교</span>
+                        <div class="quick-start-title">무빈소 · 가족장 · 일반장 가격 비교</div>
+                        <p class="quick-start-desc">전 품목 단가 공개 · 필요한 항목만 더하고 빼는 DIY 계산기와 미사용 100% 공제 기준 확인.</p>
                     </div>
-                </div>
-
-                <!-- 두 번째 행: 현재 상황 (라디오 버튼) -->
-                <div class="form-group" style="margin-bottom: 20px;">
-                    <label>현재 상황</label>
-                    <div class="radio-group">
-                        <div class="radio-option">
-                            <input type="radio" id="status1" name="estStatus" value="사전 준비중">
-                            <label for="status1">사전 준비중</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" id="status2" name="estStatus" value="병원 임종">
-                            <label for="status2">병원 임종</label>
-                        </div>
-                        <div class="radio-option">
-                            <input type="radio" id="status3" name="estStatus" value="자택 임종">
-                            <label for="status3">자택 임종</label>
-                        </div>
+                    <span class="quick-start-link">3단계 상품 한눈에 보기 →</span>
+                </a>
+                <a href="#guide-hub" class="quick-start-card">
+                    <div>
+                        <span class="quick-start-tag">📋 수도권 장례 · 화장장 정보</span>
+                        <div class="quick-start-title">무빈소·가족장·수도권 7대 화장장 가이드</div>
+                        <p class="quick-start-desc">시설 실비 포함 예상 총비용과 서울·경기·인천 공설 화장장 관내 요금을 정리했습니다.</p>
                     </div>
-                </div>
-
-                <!-- 세 번째 행: 궁금한 질문사항 선택 (복수 선택) -->
-                <div class="form-group" style="margin-bottom: 18px;">
-                    <label>궁금한 질문사항 선택 (복수 선택 시 즉시 안내 표시)</label>
-                    <div class="question-chip-group">
-                        <label class="question-chip">
-                            <input type="checkbox" class="est-question-check" value="cost">
-                            <span>무빈소·가족장 실제 총비용</span>
-                        </label>
-                        <label class="question-chip">
-                            <input type="checkbox" class="est-question-check" value="hall">
-                            <span>장례식장 빈소 섭외·추천</span>
-                        </label>
-                        <label class="question-chip">
-                            <input type="checkbox" class="est-question-check" value="crematorium">
-                            <span>수도권 화장장 예약·관내 비용</span>
-                        </label>
-                        <label class="question-chip">
-                            <input type="checkbox" class="est-question-check" value="urgent">
-                            <span>임종 직후 고인 이송·긴급 절차</span>
-                        </label>
-                        <label class="question-chip">
-                            <input type="checkbox" class="est-question-check" value="deduct">
-                            <span>미사용 품목 100% 차감 기준</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- 실시간 예상 견적 & 질문사항 즉시 안내 박스 -->
-                <div class="estimate-preview-box active" id="estimatePreviewBox" aria-live="polite">
-                    <div class="estimate-preview-title" id="previewTypeName">[수도권 기준] 100% 후불제 맞춤 견적 &amp; 즉시 안내</div>
-                    <div class="estimate-preview-price" id="previewPriceRange">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</div>
-                    <p class="estimate-preview-desc" id="previewDesc">위에서 지역·조문객 수·현재 상황·궁금한 점을 선택하시면 맞춤 안내가 바로 표시됩니다. 별도 입력 없이 아래 버튼으로 전담 장례지도사와 즉시 통화하실 수 있습니다.</p>
-                    <ul class="estimate-guide-list" id="previewGuideItems"></ul>
-                </div>
-
-                <!-- 바로 전화 연결 CTA -->
-                <div class="estimate-call-actions">
-                    <a href="tel:1844-2241" class="estimate-call-btn" id="directCallEstimateBtn" aria-label="별길상조 24시간 상담 전화 1844-2241 바로 연결">
-                        📞 1844-2241 바로 전화 연결 (24시간 무료 상담)
-                    </a>
-                    <button type="button" class="estimate-copy-btn" id="copyEstimateSummaryBtn">
-                        📋 선택 내용 복사
-                    </button>
-                </div>
-
-                <p style="margin-top: 14px; font-size: 0.85rem; color: var(--text-gray); text-align: center; line-height: 1.6; word-break: keep-all;">
-                    ※ 개인정보 입력이나 이메일 대기 없이 365일 24시간 전담 장례지도사가 바로 연결됩니다.<br>
-                    ※ 사망진단서 발급비용, 장례식장 빈소 임대료, 접객음식비, 공설 화장장 이용료는 시설에 직접 납부하시는 실비 항목입니다.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============================================================
-         서비스 섹션 (Services Section)
-         - 별길상조가 제공하는 6가지 서비스 소개
-         - 3열 그리드 레이아웃 (모바일: 1열)
-         - 각 카드: 아이콘 이미지 + 제목 + 설명
-         ============================================================ -->
-    <section class="services-section" id="services">
-        <div class="services-container">
-            <h2 class="section-title" style="text-align: center;">서비스 안내</h2>
-            <p class="section-subtitle" style="text-align: center;">전문 장례지도사가 처음부터 끝까지 함께합니다</p>
-
-            <!-- 서비스 카드 그리드 (6개) -->
-            <div class="services-grid">
-                <!-- 서비스 1: 장례식장 안내 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/9.png" alt="장례식장 안내" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>장례식장 안내</h3>
-                    <p>지역별 장례식장 정보와 빈소 예약을 도와드립니다. 시설, 비용, 접근성을 고려한 최적의 장소를 추천해드립니다.</p>
-                </div>
-                <!-- 서비스 2: 장례 절차 안내 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/2.png" alt="장례 절차 안내" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>장례 절차 안내</h3>
-                    <p>임종부터 장지까지 모든 절차를 상세히 안내해드립니다. 처음 경험하시는 분도 걱정 없이 진행하실 수 있습니다.</p>
-                </div>
-                <!-- 서비스 3: 장례 용품 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/3.png" alt="장례 용품" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>장례 용품</h3>
-                    <p>수의, 관, 제단 용품 등 필요한 모든 물품을 정직한 가격에 제공합니다. 불필요한 추가 비용 없이 투명하게 안내합니다.</p>
-                </div>
-                <!-- 서비스 4: 운구 서비스 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/8.png" alt="운구 서비스" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>운구 서비스</h3>
-                    <p>병원에서 장례식장까지, 장례식장에서 장지까지 안전하고 정중하게 모시겠습니다.</p>
-                </div>
-                <!-- 서비스 5: 사망 행정 절차 안내 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/4.png" alt="사망 행정 절차 안내" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>사망 행정 절차 안내</h3>
-                    <p>화장장 예약, 사망진단서, 사망신고 등 복잡한 사망 행정 절차를 꼼꼼하게 안내해드립니다.</p>
-                </div>
-                <!-- 서비스 6: 종교별 의례 -->
-                <div class="service-card">
-                    <div class="service-icon"><img src="images/7.png" alt="종교별 의례" width="60" height="60" loading="lazy" decoding="async"></div>
-                    <h3>종교별 의례</h3>
-                    <p>불교, 기독교, 천주교, 무종교 등 종교와 가족의 뜻에 맞는 의례를 진행합니다.</p>
-                </div>
-            </div>
-
-            <!-- 수도권 전지역 지원 네트워크 안내 배너 -->
-            <div class="network-banner" style="margin-top: 45px; background: white; border-radius: 16px; padding: 32px 24px; text-align: center; border: 1px solid var(--border-color); box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
-                <h3 style="font-size: 1.25rem; color: var(--primary-color); margin-bottom: 12px; font-weight: 700;">
-                    서울·경기·인천 수도권 전지역 1~2시간 내 긴급 출동 지원
-                </h3>
-                <p style="color: var(--text-gray); font-size: 0.96rem; line-height: 1.8; margin-bottom: 18px; word-break: keep-all;">
-                    별길상조는 서울시립승화원(벽제), 서울추모공원(원지동), 성남영생원, 수원연화장, 함백산추모공원, 용인평온의숲, 인천가족공원 등<br>
-                    <strong>수도권 전역 공공 화장장 및 대학병원·전문 장례식장</strong>과 연계하여 24시간 언제든 신속하게 모십니다.
-                </p>
-                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                    <span class="capsule-badge">서울 전역 (25개 구)</span>
-                    <span class="capsule-badge">경기 전지역 (수원·성남·고양·용인·하남·구리·남양주 등)</span>
-                    <span class="capsule-badge">인천 전지역 (부평·계양·남동·서구 등)</span>
-                </div>
+                    <span class="quick-start-link">4대 장례 가이드 모아보기 →</span>
+                </a>
             </div>
         </div>
     </section>
@@ -4025,10 +4508,103 @@
     <section class="products-section" id="products">
         <div class="products-container">
             <h2 class="section-title" style="text-align: center;">별길상조 장례상품 안내</h2>
-            <p class="section-subtitle" style="text-align: center;">필요한 품목을 더하고 빼는 [맞춤형 상품]과 미사용 품목을 100% 차감해 드리는 [기본 패키지]</p>
+            <p class="section-subtitle" style="text-align: center;">먼저 3가지 대표 상품을 한눈에 비교한 뒤, 아래에서 품목별 단가표와 공제 기준을 확인하세요</p>
+
+            <!-- 한눈에 보는 3단계 상품 요약 카드 -->
+            <div class="product-summary-grid" aria-label="별길상조 대표 장례상품 요약 비교">
+                <!-- 요약 1: 무빈소 -->
+                <div class="product-summary-card">
+                    <div>
+                        <div class="summary-badge-row">
+                            <span class="capsule-badge">실속 · 간소화</span>
+                            <span class="summary-target">조문객 없음 · 가족 중심</span>
+                        </div>
+                        <div class="summary-name">무빈소 장례</div>
+                        <div class="summary-price">145만~149만 원<small>시설 실비 포함 총 약 230~275만 원 선</small></div>
+                        <ul class="summary-points">
+                            <li>빈소 대관·접객 식대 없이 안치실·입관 중심</li>
+                            <li>장례지도사 3일 + 입관상례사 + 생화 꽃관</li>
+                            <li>관내 이송 앰뷸런스 + 장의차량(리무진/버스)</li>
+                            <li>DIY(145만~) 또는 기본 패키지(149만·공제보장)</li>
+                        </ul>
+                    </div>
+                    <div class="summary-actions">
+                        <button type="button" class="summary-btn-primary" onclick="openProductDetail('custom', 'diy-acc-nobinso')">단가표 · 계산하기</button>
+                        <a href="no-binso.html" class="summary-btn-sub">상세 가이드</a>
+                    </div>
+                </div>
+
+                <!-- 요약 2: 맞춤 가족장 -->
+                <div class="product-summary-card featured">
+                    <div>
+                        <div class="summary-badge-row">
+                            <span class="capsule-badge gold">가장 많이 선택</span>
+                            <span class="summary-target">조문객 20~50명 내외</span>
+                        </div>
+                        <div class="summary-name">맞춤 가족장 (DIY 설계)</div>
+                        <div class="summary-price">199만 원~<small>필요한 품목만 더하고(+) 빼서(−) 실시간 정산</small></div>
+                        <ul class="summary-points">
+                            <li>빈소 마련 3일장 · 도우미/상복 수량 자유 조절</li>
+                            <li>전 품목 단가 1원 단위 공개 (강매·노잣돈 0원)</li>
+                            <li>장례지도사 3일 + 입관상례사 + 유골함 각인 무료</li>
+                            <li>소규모 가족장 총예산 거품 최소화</li>
+                        </ul>
+                    </div>
+                    <div class="summary-actions">
+                        <button type="button" class="summary-btn-primary" onclick="openProductDetail('custom', 'diy-acc-general')">직접 견적 계산</button>
+                        <a href="family-funeral.html" class="summary-btn-sub">가족장 가이드</a>
+                    </div>
+                </div>
+
+                <!-- 요약 3: 3일 일반장 패키지 -->
+                <div class="product-summary-card">
+                    <div>
+                        <div class="summary-badge-row">
+                            <span class="capsule-badge">올인원 안심</span>
+                            <span class="summary-target">조문객 50~200명 이상</span>
+                        </div>
+                        <div class="summary-name">3일 일반장 패키지</div>
+                        <div class="summary-price">259만 원<small>미사용 품목 발인 정산 시 100% 현금 차감</small></div>
+                        <ul class="summary-points">
+                            <li>접객도우미 4명(각 10시간) + 상복(남3/여3) 포함</li>
+                            <li>고급 자수 수의 + 생화 꽃관 + 빈소용품 일체</li>
+                            <li>안 쓴 도우미(12만)·상복(5만/2만) 전액 공제</li>
+                            <li>복잡한 선택 없이 전문가가 처음부터 끝까지 진행</li>
+                        </ul>
+                    </div>
+                    <div class="summary-actions">
+                        <button type="button" class="summary-btn-primary" onclick="openProductDetail('package', 'tab-content-package')">패키지 · 공제표 보기</button>
+                        <a href="#estimate" class="summary-btn-sub">즉시 상담</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 상조비 + 시설 실비 총비용 구조도 -->
+            <div class="total-cost-breakdown" aria-label="총 장례비용 구조 안내">
+                <div class="total-cost-heading">💡 처음이셔도 헷갈리지 않도록 — 총 장례비용은 딱 2가지로 나뉩니다</div>
+                <div class="total-cost-flow">
+                    <div class="total-cost-box">
+                        <div class="tc-label">① 별길상조 비용 (100% 후불)</div>
+                        <div class="tc-main">145만 ~ 259만 원</div>
+                        <div class="tc-sub">지도사·상례사·관·수의·차량·상복·도우미<br>장례 종료 후 발인 전 명세서 대조 정산</div>
+                    </div>
+                    <div class="total-cost-op" aria-hidden="true">+</div>
+                    <div class="total-cost-box">
+                        <div class="tc-label">② 시설 실비 (시설에 직접 납부)</div>
+                        <div class="tc-main">장례식장 · 음식 · 화장장</div>
+                        <div class="tc-sub">빈소/안치실 대관료, 조문객 식대,<br>공설 화장장(관내 5~16만 원) 실비 결제</div>
+                    </div>
+                    <div class="total-cost-op" aria-hidden="true">=</div>
+                    <div class="total-cost-box result">
+                        <div class="tc-label">투명한 최종 총비용</div>
+                        <div class="tc-main">강매 · 노잣돈 0원</div>
+                        <div class="tc-sub">미사용 상조 품목 100% 현금 공제<br>사전 상담 시 시설 실비까지 함께 추산</div>
+                    </div>
+                </div>
+            </div>
 
             <!-- 탭 전환 버튼 바 -->
-            <div class="product-tabs-wrapper">
+            <div class="product-tabs-wrapper" id="product-detail-tabs">
                 <div class="product-tabs">
                     <button type="button" class="product-tab-btn active" id="tab-btn-custom" onclick="switchProductTab('custom')">
                         1. 맞춤형 셀프 설계 (맞춤무빈소 · 맞춤일반장)
@@ -4064,9 +4640,11 @@
                             </a>
                         </div>
 
-                        <!-- 맞춤 무빈소 조립형 품목 단가표 -->
-                        <div class="product-table-wrap">
-                            <table class="product-detail-table" id="diy-table-nobinso">
+                        <!-- 맞춤 무빈소 조립형 품목 단가표 (접기/펼치기) -->
+                        <details class="diy-accordion" id="diy-acc-nobinso">
+                            <summary>📋 맞춤 무빈소 품목별 단가표 · 직접 더하고 빼기 (9개 품목)</summary>
+                            <div class="product-table-wrap">
+                                <table class="product-detail-table" id="diy-table-nobinso">
                                 <thead>
                                     <tr>
                                         <th style="width: 14%;">구분</th>
@@ -4129,7 +4707,8 @@
                                     </tr>
                                 </tbody>
                             </table>
-                        </div>
+                            </div>
+                        </details>
 
                         <!-- 맞춤 무빈소 실시간 계산 바 -->
                         <div class="diy-calc-bar">
@@ -4158,9 +4737,11 @@
                         <p class="product-description" style="margin-bottom: 8px;"><strong>우리 가족의 상황과 규모에 맞춰 설계하는 100% 맞춤형 일반장례</strong></p>
                         <p style="font-size: 0.92rem; color: var(--text-gray); margin-bottom: 14px;">빈소를 마련하여 조문객을 맞이하고, 전문 인력이 3일 동안 유가족의 곁을 지킵니다. 아래 표에서 원하시는 품목을 체크(✔)하거나 상복·도우미 수량을 조절하시면 실시간 합계가 계산됩니다.</p>
 
-                        <!-- 맞춤 일반장 조립형 품목 단가표 -->
-                        <div class="product-table-wrap">
-                            <table class="product-detail-table" id="diy-table-general">
+                        <!-- 맞춤 일반장 조립형 품목 단가표 (접기/펼치기) -->
+                        <details class="diy-accordion" id="diy-acc-general">
+                            <summary>📋 맞춤 일반장(가족장) 품목별 단가표 · 수량 조절하기 (13개 품목)</summary>
+                            <div class="product-table-wrap">
+                                <table class="product-detail-table" id="diy-table-general">
                                 <thead>
                                     <tr>
                                         <th style="width: 14%;">구분</th>
@@ -4289,7 +4870,8 @@
                                     </tr>
                                 </tbody>
                             </table>
-                        </div>
+                            </div>
+                        </details>
 
                         <!-- 맞춤 일반장 실시간 계산 바 -->
                         <div class="diy-calc-bar">
@@ -4481,8 +5063,145 @@
         <img class="product-img-modal-content" id="product-modal-img" src="" alt="상품 상세 안내">
     </div>
 
+    <!-- ============================================================
+         견적 섹션 (Estimate Section)
+         - 장례 비용 견적 신청 폼
+         - Google Form과 연동 (hidden iframe 방식)
+         - 폼 제출 시 Google Sheets에 데이터 저장
+
+         [Google Form Entry ID 매핑]
+         - entry.1488250226: 지역 (서울·경기도·인천·수도권)
+         - entry.1973785854: 예상 조문객 수
+         - entry.127725604: 현재 상황 (라디오 버튼)
+         - entry.1752863055: 성함
+         - entry.1666073132: 연락처
+         ============================================================ -->
+    <section class="estimate-section" id="estimate">
+        <div class="estimate-container">
+            <h2 class="section-title">수도권(서울·경기·인천) 장례 비용 견적</h2>
+            <p class="section-subtitle">이메일·개인정보 입력 없이 조건과 궁금한 점을 선택하시면 즉시 안내를 확인하고 바로 전화 연결하실 수 있습니다</p>
+
+            <!-- 임종 직후 긴급 행동 요령 배너 -->
+            <div class="urgent-guide-banner">
+                <h3><span class="capsule-badge gold">긴급 안내</span> 임종 직후(병원·자택)이신가요? 장례식장 출발 전 먼저 연락주세요</h3>
+                <p>
+                    병원 영안실이나 사설 구급차와 먼저 계약하시면 불필요한 이송비와 높은 빈소 비용이 발생할 수 있습니다.<br>
+                    <strong>별길상조(<a href="tel:1844-2241" style="color: var(--primary-color); font-weight: 800; text-decoration: underline;">1844-2241</a>)</strong>로 먼저 전화주시면 <strong>서울·경기·인천 전지역 관내 이송 지원, 화장장 골든타임 예약, 장례식장 빈소 섭외</strong>까지 즉시 해결해 드립니다.
+                </p>
+            </div>
+
+            <div class="estimate-form" id="customEstimateForm">
+                <!-- 첫 번째 행: 지역, 예상 조문객 수 -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="estRegionSelect">장례 지역 (수도권 전용)</label>
+                        <select id="estRegionSelect">
+                            <option value="">선택하세요</option>
+                            <option value="서울특별시">서울특별시 (25개 구 전역)</option>
+                            <option value="경기도">경기도 (전지역 1~2시간 출동)</option>
+                            <option value="인천광역시">인천광역시 (전지역 1~2시간 출동)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estGuestSelect">예상 조문객 수</label>
+                        <select id="estGuestSelect">
+                            <option value="">선택하세요</option>
+                            <option value="무빈소(조용한가족장)">무빈소 (조용한 가족장)</option>
+                            <option value="50명내외(가족중심장례)">50명 내외 (가족중심장례)</option>
+                            <option value="100명내외(소규모장례)">100명 내외 (소규모장례)</option>
+                            <option value="200명내외(중규모장례)">200명 내외 (중규모장례)</option>
+                            <option value="300명이상(대규모장례)">300명 이상 (대규모장례)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 두 번째 행: 현재 상황 (라디오 버튼) -->
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>현재 상황</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="status1" name="estStatus" value="사전 준비중">
+                            <label for="status1">사전 준비중</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="status2" name="estStatus" value="병원 임종">
+                            <label for="status2">병원 임종</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="status3" name="estStatus" value="자택 임종">
+                            <label for="status3">자택 임종</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 세 번째 행: 궁금한 질문사항 선택 (복수 선택) -->
+                <div class="form-group" style="margin-bottom: 18px;">
+                    <label>궁금한 질문사항 선택 (복수 선택 시 즉시 안내 표시)</label>
+                    <div class="question-chip-group">
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="cost">
+                            <span>무빈소·가족장 실제 총비용</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="hall">
+                            <span>장례식장 빈소 섭외·추천</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="crematorium">
+                            <span>수도권 화장장 예약·관내 비용</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="urgent">
+                            <span>임종 직후 고인 이송·긴급 절차</span>
+                        </label>
+                        <label class="question-chip">
+                            <input type="checkbox" class="est-question-check" value="deduct">
+                            <span>미사용 품목 100% 차감 기준</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 실시간 예상 견적 & 질문사항 즉시 안내 박스 -->
+                <div class="estimate-preview-box active" id="estimatePreviewBox" aria-live="polite">
+                    <div class="estimate-preview-title" id="previewTypeName">[수도권 기준] 100% 후불제 맞춤 견적 &amp; 즉시 안내</div>
+                    <div class="estimate-preview-price" id="previewPriceRange">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</div>
+                    <p class="estimate-preview-desc" id="previewDesc">위에서 지역·조문객 수·현재 상황·궁금한 점을 선택하시면 맞춤 안내가 바로 표시됩니다. 별도 입력 없이 아래 버튼으로 전담 장례지도사와 즉시 통화하실 수 있습니다.</p>
+                    <ul class="estimate-guide-list" id="previewGuideItems"></ul>
+                </div>
+
+                <!-- 바로 전화 연결 CTA -->
+                <div class="estimate-call-actions">
+                    <a href="tel:1844-2241" class="estimate-call-btn" id="directCallEstimateBtn" aria-label="별길상조 24시간 상담 전화 1844-2241 바로 연결">
+                        📞 1844-2241 바로 전화 연결 (24시간 무료 상담)
+                    </a>
+                    <button type="button" class="estimate-copy-btn" id="copyEstimateSummaryBtn">
+                        📋 선택 내용 복사
+                    </button>
+                </div>
+
+                <p style="margin-top: 14px; font-size: 0.85rem; color: var(--text-gray); text-align: center; line-height: 1.6; word-break: keep-all;">
+                    ※ 개인정보 입력이나 이메일 대기 없이 365일 24시간 전담 장례지도사가 바로 연결됩니다.<br>
+                    ※ 사망진단서 발급비용, 장례식장 빈소 임대료, 접객음식비, 공설 화장장 이용료는 시설에 직접 납부하시는 실비 항목입니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- 탭 전환, DIY 셀프 견적 계산기, 실시간 견적 프리뷰 및 이미지 모달 스크립트 -->
     <script>
+        function openProductDetail(tabType, targetId) {
+            switchProductTab(tabType);
+            var target = document.getElementById(targetId);
+            if (target) {
+                if (target.tagName === 'DETAILS') {
+                    target.open = true;
+                }
+                setTimeout(function() {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 60);
+            }
+        }
+
         function switchProductTab(type) {
             var tabCustom = document.getElementById('tab-content-custom');
             var tabPackage = document.getElementById('tab-content-package');
@@ -4894,15 +5613,15 @@
                 </div>
             </div>
 
-            <!-- 소비자 장례 가이드 허브 (3종 연계) -->
-            <div class="guide-hub-grid" aria-label="투명 장례 소비자 가이드">
-                <a href="honest-guide.html" class="guide-hub-card">
+            <!-- 소비자 장례 가이드 허브 (4종 통합 연계) -->
+            <div class="guide-hub-grid guide-hub-4" id="guide-hub" aria-label="투명 장례 소비자 가이드" style="scroll-margin-top: 100px;">
+                <a href="no-binso.html" class="guide-hub-card">
                     <div>
-                        <div class="guide-hub-tag">상조 비교 가이드</div>
-                        <div class="guide-hub-title">정직한 상조회사 고르는 5가지 기준 &amp; 선불·후불 비교</div>
-                        <p class="guide-hub-desc">단가 공개 여부, 미사용 100% 공제, 실제 정산 영수증 사례까지 한눈에 확인하세요.</p>
+                        <div class="guide-hub-tag">무빈소 실속 가이드</div>
+                        <div class="guide-hub-title">무빈소 장례 완벽 가이드 (절차 · 안치실 · 총비용 230~275만)</div>
+                        <p class="guide-hub-desc">빈소 없이 경건하게 모시는 무빈소 2~3일 절차와 상조비·시설 실비 합계 총정리.</p>
                     </div>
-                    <span class="guide-hub-more">가이드 자세히 보기 →</span>
+                    <span class="guide-hub-more">무빈소 가이드 보기 →</span>
                 </a>
                 <a href="family-funeral.html" class="guide-hub-card">
                     <div>
@@ -4920,6 +5639,83 @@
                     </div>
                     <span class="guide-hub-more">화장장 요금표 보기 →</span>
                 </a>
+                <a href="honest-guide.html" class="guide-hub-card">
+                    <div>
+                        <div class="guide-hub-tag">상조 비교 가이드</div>
+                        <div class="guide-hub-title">정직한 상조회사 고르는 5가지 기준 &amp; 선불·후불 비교</div>
+                        <p class="guide-hub-desc">단가 공개 여부, 미사용 100% 공제, 실제 정산 영수증 사례까지 한눈에 확인하세요.</p>
+                    </div>
+                    <span class="guide-hub-more">가이드 자세히 보기 →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         서비스 섹션 (Services Section)
+         - 별길상조가 제공하는 6가지 서비스 소개
+         - 3열 그리드 레이아웃 (모바일: 1열)
+         - 각 카드: 아이콘 이미지 + 제목 + 설명
+         ============================================================ -->
+    <section class="services-section" id="services">
+        <div class="services-container">
+            <h2 class="section-title" style="text-align: center;">서비스 안내</h2>
+            <p class="section-subtitle" style="text-align: center;">전문 장례지도사가 처음부터 끝까지 함께합니다</p>
+
+            <!-- 서비스 카드 그리드 (6개) -->
+            <div class="services-grid">
+                <!-- 서비스 1: 장례식장 안내 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/9.png" alt="장례식장 안내" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>장례식장 안내</h3>
+                    <p>지역별 장례식장 정보와 빈소 예약을 도와드립니다. 시설, 비용, 접근성을 고려한 최적의 장소를 추천해드립니다.</p>
+                </div>
+                <!-- 서비스 2: 장례 절차 안내 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/2.png" alt="장례 절차 안내" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>장례 절차 안내</h3>
+                    <p>임종부터 장지까지 모든 절차를 상세히 안내해드립니다. 처음 경험하시는 분도 걱정 없이 진행하실 수 있습니다.</p>
+                </div>
+                <!-- 서비스 3: 장례 용품 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/3.png" alt="장례 용품" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>장례 용품</h3>
+                    <p>수의, 관, 제단 용품 등 필요한 모든 물품을 정직한 가격에 제공합니다. 불필요한 추가 비용 없이 투명하게 안내합니다.</p>
+                </div>
+                <!-- 서비스 4: 운구 서비스 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/8.png" alt="운구 서비스" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>운구 서비스</h3>
+                    <p>병원에서 장례식장까지, 장례식장에서 장지까지 안전하고 정중하게 모시겠습니다.</p>
+                </div>
+                <!-- 서비스 5: 사망 행정 절차 안내 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/4.png" alt="사망 행정 절차 안내" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>사망 행정 절차 안내</h3>
+                    <p>화장장 예약, 사망진단서, 사망신고 등 복잡한 사망 행정 절차를 꼼꼼하게 안내해드립니다.</p>
+                </div>
+                <!-- 서비스 6: 종교별 의례 -->
+                <div class="service-card">
+                    <div class="service-icon"><img src="images/7.png" alt="종교별 의례" width="60" height="60" loading="lazy" decoding="async"></div>
+                    <h3>종교별 의례</h3>
+                    <p>불교, 기독교, 천주교, 무종교 등 종교와 가족의 뜻에 맞는 의례를 진행합니다.</p>
+                </div>
+            </div>
+
+            <!-- 수도권 전지역 지원 네트워크 안내 배너 -->
+            <div class="network-banner" style="margin-top: 45px; background: white; border-radius: 16px; padding: 32px 24px; text-align: center; border: 1px solid var(--border-color); box-shadow: 0 4px 16px rgba(15,23,42,0.04);">
+                <h3 style="font-size: 1.25rem; color: var(--primary-color); margin-bottom: 12px; font-weight: 700;">
+                    서울·경기·인천 수도권 전지역 1~2시간 내 긴급 출동 지원
+                </h3>
+                <p style="color: var(--text-gray); font-size: 0.96rem; line-height: 1.8; margin-bottom: 18px; word-break: keep-all;">
+                    별길상조는 서울시립승화원(벽제), 서울추모공원(원지동), 성남영생원, 수원연화장, 함백산추모공원, 용인평온의숲, 인천가족공원 등<br>
+                    <strong>수도권 전역 공공 화장장 및 대학병원·전문 장례식장</strong>과 연계하여 24시간 언제든 신속하게 모십니다.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <span class="capsule-badge">서울 전역 (25개 구)</span>
+                    <span class="capsule-badge">경기 전지역 (수원·성남·고양·용인·하남·구리·남양주 등)</span>
+                    <span class="capsule-badge">인천 전지역 (부평·계양·남동·서구 등)</span>
+                </div>
             </div>
         </div>
     </section>
@@ -4995,7 +5791,12 @@
                     <!-- JSON에서 동적으로 로드됩니다 -->
                 </div>
             </div>
-            <p style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--text-gray);">
+            <div class="gallery-controls" aria-label="현장 사진 슬라이드 제어">
+                <button type="button" class="gallery-ctrl-btn" id="gallery-btn-prev" aria-label="이전 현장 사진 보기">◀ 이전</button>
+                <button type="button" class="gallery-ctrl-btn" id="gallery-btn-toggle" aria-pressed="false">⏸ 슬라이드 멈춤</button>
+                <button type="button" class="gallery-ctrl-btn" id="gallery-btn-next" aria-label="다음 현장 사진 보기">다음 ▶</button>
+            </div>
+            <p style="text-align: center; margin-top: 12px; font-size: 0.88rem; color: var(--text-gray);">
                 슬라이드 사진을 클릭하시면 장례식장별 실제 진행 상세 사진을 크게 보실 수 있습니다.
             </p>
         </div>
@@ -5188,6 +5989,57 @@
                 track.offsetHeight; // 리플로우 강제
                 track.style.animation = 'slideGallery 25s linear infinite';
 
+                // 수동 슬라이드 제어 (이전/멈춤·재생/다음)
+                var btnPrev = document.getElementById('gallery-btn-prev');
+                var btnToggle = document.getElementById('gallery-btn-toggle');
+                var btnNext = document.getElementById('gallery-btn-next');
+                var isPaused = false;
+                var manualOffset = 0;
+
+                function setPausedState(paused) {
+                    isPaused = paused;
+                    if (paused) {
+                        track.style.animationPlayState = 'paused';
+                        if (btnToggle) {
+                            btnToggle.textContent = '▶ 자동 슬라이드 재생';
+                            btnToggle.classList.add('paused');
+                            btnToggle.setAttribute('aria-pressed', 'true');
+                        }
+                    } else {
+                        track.style.transform = '';
+                        track.style.animation = 'slideGallery 25s linear infinite';
+                        track.style.animationPlayState = 'running';
+                        if (btnToggle) {
+                            btnToggle.textContent = '⏸ 슬라이드 멈춤';
+                            btnToggle.classList.remove('paused');
+                            btnToggle.setAttribute('aria-pressed', 'false');
+                        }
+                    }
+                }
+
+                function stepGallery(direction) {
+                    var step = cardWidth + gap;
+                    track.style.animation = 'none';
+                    manualOffset = (manualOffset + direction * step) % totalWidth;
+                    if (manualOffset < 0) manualOffset += totalWidth;
+                    track.style.transition = 'transform 0.35s ease';
+                    track.style.transform = 'translateX(-' + manualOffset + 'px)';
+                    setPausedState(true);
+                }
+
+                if (btnToggle) {
+                    btnToggle.onclick = function() {
+                        if (isPaused) {
+                            track.style.transition = '';
+                            setPausedState(false);
+                        } else {
+                            setPausedState(true);
+                        }
+                    };
+                }
+                if (btnPrev) btnPrev.onclick = function() { stepGallery(-1); };
+                if (btnNext) btnNext.onclick = function() { stepGallery(1); };
+
                 // 카드 클릭 이벤트 활성화 (이벤트 위임 사용)
                 track.onclick = function(e) {
                     var card = e.target.closest('.gallery-card');
@@ -5283,57 +6135,64 @@
             <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
             <p class="section-subtitle">서울·경기·인천 수도권 후불제 상조 이용에 대해 가장 많이 물어보시는 질문입니다</p>
 
+            <div class="faq-filter-bar" role="tablist" aria-label="자주 묻는 질문 주제별 필터">
+                <button type="button" class="faq-filter-btn active" data-faq-filter="all" aria-selected="true">전체 (8)</button>
+                <button type="button" class="faq-filter-btn" data-faq-filter="cost" aria-selected="false">비용 · 공제</button>
+                <button type="button" class="faq-filter-btn" data-faq-filter="urgent" aria-selected="false">임종 · 긴급</button>
+                <button type="button" class="faq-filter-btn" data-faq-filter="service" aria-selected="false">이용 · 지역</button>
+            </div>
+
             <div class="faq-list-main">
-                <details class="faq-item-main" open>
+                <details class="faq-item-main" data-category="urgent" open>
                     <summary><span>Q1.</span> 미리 가입하지 않았는데, 임종 직후 바로 이용이 가능한가요?</summary>
                     <div class="faq-answer-main">
                         <strong>네, 가능합니다.</strong> 별길상조는 매달 납입금을 내는 선불제 상조가 아닌 <strong>100% 후불제 상조</strong>입니다. 사전 가입 없이 임종 직후 또는 임종 임박 시 대표번호(<strong>1844-2241</strong>)로 전화만 주시면 즉시 서울·경기·인천 전 지역으로 앰뷸런스와 국가공인 장례지도사가 출동합니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="service">
                     <summary><span>Q2.</span> 서비스 가능 지역이 어떻게 되나요?</summary>
                     <div class="faq-answer-main">
                         별길상조는 <strong>수도권(서울특별시 · 경기도 · 인천광역시) 전 지역 전문 후불제 상조</strong>입니다. 수도권 내 대학병원 장례식장, 전문 장례식장, 공공 화장장 및 봉안시설 등 어디서나 신속한 출동과 밀착 의전 서비스를 제공해 드립니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="cost">
                     <summary><span>Q3.</span> 패키지 상품 이용 시 사용하지 않은 품목은 정말 환불(차감)되나요?</summary>
                     <div class="faq-answer-main">
                         <strong>네, 100% 현금 차감 정산을 보장합니다.</strong> 예를 들어 조문객이 적어 접객도우미를 적게 쓰시거나 상복을 덜 대여하신 경우, 홈페이지에 투명하게 공개된 품목별 단가 기준 그대로 발인 정산 시 최종 청구 금액에서 정확히 공제해 드립니다. 처음부터 필요한 품목만 골라 담는 <strong>DIY 맞춤 장례</strong>로도 진행하실 수 있습니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="urgent">
                     <summary><span>Q4.</span> 병원이나 요양원에서 임종하셨을 때 가장 먼저 무엇을 해야 하나요?</summary>
                     <div class="faq-answer-main">
                         병원 측이나 사설 구급차를 먼저 부르지 마시고, 가장 먼저 <strong>별길상조 24시간 상황실(1844-2241)</strong>로 연락해 주세요. 즉시 관내 고인이송 앰뷸런스를 배차하고, 유가족분들이 원하시는 수도권 장례식장 빈소(또는 안치실) 확인과 공공 화장장 골든타임 예약을 동시에 진행해 드립니다. (병원에서 사망진단서 7~10부를 발급받아 두시면 이후 절차가 수월합니다.)
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="cost">
                     <summary><span>Q5.</span> 장례 비용 결제는 언제, 어떻게 진행하나요?</summary>
                     <div class="faq-answer-main">
                         별길상조는 <strong>100% 후불제</strong>로 운영되므로, 장례 1일차~2일차에는 비용을 지불하지 않으십니다. 모든 장례 일정을 마치고 <strong>발인 전 정산 시</strong>에 전담 장례지도사와 함께 실제 사용하신 내역과 미사용 공제 내역을 영수증 명세서로 꼼꼼히 대조한 뒤 결제하시면 됩니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="cost">
                     <summary><span>Q6.</span> 후불제 상조가 선불제 상조보다 합리적인 이유는 무엇인가요?</summary>
                     <div class="faq-answer-main">
                         선불제 상조는 5~10년 이상 매월 납입금을 부담해야 하고 중도 해약·폐업 시 원금 손실 위험이 존재합니다. 반면 별길상조의 <strong>100% 후불제 상조</strong>는 월 납입금이 0원이며, 영업 수당·사은품 거품 없이 실제 사용한 품목과 인력만 장례 종료 후 정산하기 때문에 무빈소 149만 원·맞춤 일반장 199만 원·일반장 패키지 259만 원 등 합리적인 정찰가로 이용하실 수 있습니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="cost">
                     <summary><span>Q7.</span> 현장에서 용품 강매나 숨겨진 추가비용(노잣돈 등)이 발생하지 않나요?</summary>
                     <div class="faq-answer-main">
                         <strong>강매 Zero · 노잣돈 Zero 원칙</strong>을 철저히 지킵니다. 관·수의·차량·상복·도우미 등 모든 품목의 단가를 홈페이지에 1원 단위까지 공개하며, 유가족의 명시적 요청 없이는 고가 용품 업그레이드나 추가 비용을 요구하지 않습니다. 장례식장 임대료·음식비·공설 화장장 비용 등 시설 실비도 상담 시 사전에 투명하게 구분해 안내해 드립니다.
                     </div>
                 </details>
 
-                <details class="faq-item-main">
+                <details class="faq-item-main" data-category="service">
                     <summary><span>Q8.</span> 합리적이고 정직한 상조회사를 고를 때 어떤 기준을 확인해야 하나요?</summary>
                     <div class="faq-answer-main">
                         ① 매월 선수금 없는 <strong>100% 후불제</strong> 여부, ② 홈페이지에 <strong>전 품목 개별 단가</strong>가 사전 공개되어 있는지, ③ <strong>미사용 품목 100% 현금 차감</strong> 보장 여부, ④ 현장 강매·노잣돈 금지 원칙, ⑤ 상조비 외 장례식장·화장장 실비까지 투명 안내하는지 확인하시면 안전합니다. 자세한 체크리스트와 선불·후불 비교표는 <a href="honest-guide.html" style="color: var(--primary-color); font-weight: 700; text-decoration: underline;">정직한 상조 선택 가이드</a>에서 확인하실 수 있습니다.
@@ -5541,7 +6400,95 @@
     <!-- 모바일 하단 고정 CTA 바 (모바일 전용) -->
     <div class="mobile-sticky-cta" role="navigation" aria-label="모바일 빠른 상담 메뉴">
         <a href="tel:1844-2241" class="m-cta-call">📞 24시 긴급출동·상담</a>
-        <a href="#products" class="m-cta-est">🧮 셀프 견적 계산</a>
+        <a href="#products" class="m-cta-est">💰 상품·셀프견적</a>
     </div>
+
+    <!-- 방문자 편의 UX 스크립트 (큰 글씨 토글, 가이드 드롭다운, 현재 위치 Scroll-spy, FAQ 필터) -->
+    <script>
+        (function initVisitorUX() {
+            // 1. 시니어 가독성 큰 글씨 모드
+            var fontToggle = document.getElementById('fontSizeToggle');
+            var FONT_KEY = 'byeolgil_large_font';
+            function applyFontState(isLarge) {
+                document.documentElement.classList.toggle('large-font', isLarge);
+                if (fontToggle) {
+                    fontToggle.classList.toggle('active', isLarge);
+                    fontToggle.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+                    fontToggle.textContent = isLarge ? '가- 기본글씨' : '가+ 큰글씨';
+                }
+            }
+            try {
+                if (localStorage.getItem(FONT_KEY) === '1') applyFontState(true);
+            } catch (e) {}
+            if (fontToggle) {
+                fontToggle.addEventListener('click', function() {
+                    var next = !document.documentElement.classList.contains('large-font');
+                    applyFontState(next);
+                    try { localStorage.setItem(FONT_KEY, next ? '1' : '0'); } catch (e) {}
+                });
+            }
+
+            // 2. 데스크톱 장례 가이드 드롭다운 클릭 토글
+            var guideDropdown = document.getElementById('guideDropdown');
+            var guideBtn = document.getElementById('guideDropdownBtn');
+            if (guideDropdown && guideBtn) {
+                guideBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    var isOpen = guideDropdown.classList.toggle('open');
+                    guideBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+                document.addEventListener('click', function(e) {
+                    if (!guideDropdown.contains(e.target)) {
+                        guideDropdown.classList.remove('open');
+                        guideBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            // 3. FAQ 카테고리 필터
+            var faqButtons = document.querySelectorAll('.faq-filter-btn');
+            var faqItems = document.querySelectorAll('.faq-item-main');
+            faqButtons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var filter = btn.getAttribute('data-faq-filter');
+                    faqButtons.forEach(function(b) {
+                        var active = b === btn;
+                        b.classList.toggle('active', active);
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    var firstVisible = null;
+                    faqItems.forEach(function(item) {
+                        var cat = item.getAttribute('data-category');
+                        var show = (filter === 'all' || cat === filter);
+                        item.classList.toggle('is-hidden', !show);
+                        if (show && !firstVisible) firstVisible = item;
+                    });
+                    if (firstVisible && filter !== 'all') firstVisible.open = true;
+                });
+            });
+
+            // 4. 현재 보고 있는 섹션 상단 메뉴 강조 (Scroll-spy)
+            var navLinks = document.querySelectorAll('nav a[data-nav-section]');
+            if ('IntersectionObserver' in window && navLinks.length) {
+                var linkMap = {};
+                navLinks.forEach(function(a) {
+                    linkMap[a.getAttribute('data-nav-section')] = a;
+                });
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            var id = entry.target.id;
+                            navLinks.forEach(function(a) { a.classList.remove('nav-active'); });
+                            if (linkMap[id]) linkMap[id].classList.add('nav-active');
+                        }
+                    });
+                }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+                Object.keys(linkMap).forEach(function(id) {
+                    var sec = document.getElementById(id);
+                    if (sec) observer.observe(sec);
+                });
+            }
+        })();
+    </script>
 </body>
 </html>
