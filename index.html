@@ -237,12 +237,13 @@
     <script>
         (function() {
             var deployTs = '{{TIMESTAMP}}';
-            var ts = (deployTs.indexOf('{') === -1 && deployTs) ? deployTs : '20261120';
+            var ts = (deployTs.indexOf('{') === -1 && deployTs) ? deployTs : '20261220';
             function addTs(url) {
                 if (!url || url.indexOf('images/') === -1) return url;
                 if (url.indexOf('?') !== -1) return url;
                 return url + '?v=' + ts;
             }
+            window.__addImgTs = addTs;
             // preload 링크 즉시 갱신
             var pre = document.getElementById('hero-preload');
             if (pre) pre.href = addTs(pre.getAttribute('href'));
@@ -304,7 +305,7 @@
         "legalName": "별길장례",
         "alternateName": ["별길장례", "별길 후불제 상조"],
         "slogan": "월 납입금 0원, 전 품목 단가 공개 및 미사용 100% 현금 공제하는 정직한 후불제 상조",
-        "description": "서울·경기·인천 수도권 전지역 100% 후불제 상조 전문 기업입니다. 모든 장례 품목 단가를 사전 공개하고 사용하지 않은 품목은 100% 현금 공제하며, 강매·노잣돈 없이 무빈소(149만 원)·맞춤 일반장(199만 원~)·일반장 패키지(259만 원)까지 24시간 긴급 출동 지원합니다.",
+        "description": "서울·경기·인천 수도권 전지역 100% 후불제 상조 전문 기업입니다. 모든 장례 품목 단가를 사전 공개하고 사용하지 않은 품목은 100% 현금 공제하며, 강매·노잣돈 없이 무빈소(149만 원)·맞춤 일반장(209만 원~)·일반장 패키지(259만 원)까지 24시간 긴급 출동 지원합니다.",
         "url": "https://www.byeolgil.co.kr/",
         "logo": "https://www.byeolgil.co.kr/images/6.png",
         "image": "https://www.byeolgil.co.kr/images/hero_main.jpg",
@@ -315,7 +316,7 @@
             "name": "이남호"
         },
         "taxID": "365-92-01916",
-        "priceRange": "₩1,450,000 - ₩2,590,000",
+        "priceRange": "₩1,490,000 - ₩2,590,000",
         "currenciesAccepted": "KRW",
         "paymentAccepted": "현금, 카드, 계좌이체 (장례 종료 후 발인 전 100% 후불 정산)",
         "knowsAbout": [
@@ -382,13 +383,13 @@
                 {
                     "@type": "Offer",
                     "name": "[맞춤 무빈소장례] 조립형 상품",
-                    "price": "1450000",
+                    "price": "1550000",
                     "priceCurrency": "KRW",
                     "url": "https://www.byeolgil.co.kr/#products",
                     "itemOffered": {
                         "@type": "Service",
                         "name": "맞춤 무빈소장례 조립형 상품",
-                        "description": "이송 앰뷸런스, 장의차량, 화장용 오동관, 고급 수의, 생화 관장식, 입관용품, 입관상례사, 장례지도사 등 필요한 항목만 선택 조립하는 투명 단가 무빈소 장례 (기본 8종 145만 원)"
+                        "description": "이송 앰뷸런스, 장의차량, 화장용 오동관, 고급 수의, 생화 관장식, 입관용품, 입관상례사, 장례지도사 등 필요한 항목만 선택 조립하는 투명 단가 무빈소 장례 (기본 8종 155만 원)"
                     }
                 },
                 {
@@ -406,13 +407,13 @@
                 {
                     "@type": "Offer",
                     "name": "[맞춤 일반장례] 조립형 상품 (가족장)",
-                    "price": "1990000",
+                    "price": "2090000",
                     "priceCurrency": "KRW",
                     "url": "https://www.byeolgil.co.kr/#products",
                     "itemOffered": {
                         "@type": "Service",
                         "name": "맞춤 일반장례 조립형 상품 (가족장)",
-                        "description": "가족 규모에 맞춰 상복·접객도우미 수량과 필수 용품을 자유롭게 증감하는 100% 맞춤형 3일장 (기본 13종 199만 원)"
+                        "description": "가족 규모에 맞춰 상복·접객도우미 수량과 필수 용품을 자유롭게 증감하는 100% 맞춤형 3일장 (기본 13종 209만 원)"
                     }
                 },
                 {
@@ -505,7 +506,7 @@
                 "name": "후불제 상조가 선불제 상조보다 합리적인 이유는 무엇인가요?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "선불제 상조는 수년간 매월 납입금을 부담해야 하고 중도 해약이나 폐업 시 원금 손실 위험이 있는 반면, 100% 후불제 상조는 월 납입금이 0원이며 임종 시 실제 사용한 품목과 인력만 장례 종료 후 정산합니다. 영업 수당과 사은품 거품이 빠져 무빈소 149만 원, 맞춤 일반장 199만 원, 일반장 패키지 259만 원 등 합리적인 정찰가로 이용할 수 있습니다."
+                    "text": "선불제 상조는 수년간 매월 납입금을 부담해야 하고 중도 해약이나 폐업 시 원금 손실 위험이 있는 반면, 100% 후불제 상조는 월 납입금이 0원이며 임종 시 실제 사용한 품목과 인력만 장례 종료 후 정산합니다. 영업 수당과 사은품 거품이 빠져 무빈소 149만 원, 맞춤 일반장 209만 원, 일반장 패키지 259만 원 등 합리적인 정찰가로 이용할 수 있습니다."
                 }
             },
             {
@@ -4433,7 +4434,7 @@
             <div class="hero-content">
                 <div class="hero-badge">서울·경기·인천 수도권 전문 100% 후불제 상조</div>
                 <h1>서울·경기·인천 수도권 전지역<br><span>정직한 후불상조</span> 별길상조</h1>
-                <p>선입금·월납입금 0원, 장례 후 확인 정산하는 수도권 대표 후불제 상조.<br>무빈소 <strong>145만~149만 원</strong> · 맞춤 가족장 <strong>199만 원~</strong> · 3일 일반장 <strong>259만 원</strong>.</p>
+                <p>선입금·월납입금 0원, 장례 후 확인 정산하는 수도권 대표 후불제 상조.<br>무빈소 <strong>149만 원</strong> · 맞춤 가족장 <strong>209만 원~</strong> · 3일 일반장 <strong>259만 원</strong>.</p>
                 <div class="hero-cta-group">
                     <a href="#products" class="hero-btn">상품·가격 한눈에 보기</a>
                     <a href="tel:1844-2241" class="hero-btn hero-btn-secondary">긴급출동 1844-2241</a>
@@ -4497,12 +4498,12 @@
                             <span class="summary-target">조문객 없음 · 가족 중심</span>
                         </div>
                         <div class="summary-name">무빈소 장례</div>
-                        <div class="summary-price">145만~149만 원<small>시설 실비 포함 총 약 230~275만 원 선</small></div>
+                        <div class="summary-price">149만 원<small>시설 실비 포함 총 약 230~275만 원 선</small></div>
                         <ul class="summary-points">
                             <li>빈소 대관·접객 식대 없이 안치실·입관 중심</li>
                             <li>장례지도사 3일 + 입관상례사 + 생화 꽃관</li>
                             <li>관내 이송 앰뷸런스 + 장의차량(리무진/버스)</li>
-                            <li>DIY(145만~) 또는 기본 패키지(149만·공제보장)</li>
+                            <li>기본 패키지(149만·공제보장) 또는 맞춤 DIY(기본 155만·항목 조절)</li>
                         </ul>
                     </div>
                     <div class="summary-actions">
@@ -4540,7 +4541,7 @@
                 <div class="total-cost-flow">
                     <div class="total-cost-box">
                         <div class="tc-label">① 별길상조 비용 (100% 후불)</div>
-                        <div class="tc-main">145만 ~ 259만 원</div>
+                        <div class="tc-main">149만 ~ 259만 원</div>
                         <div class="tc-sub">지도사·상례사·관·수의·차량·상복·도우미<br>장례 종료 후 발인 전 명세서 대조 정산</div>
                     </div>
                     <div class="total-cost-op" aria-hidden="true">+</div>
@@ -4617,14 +4618,14 @@
                                     </tr>
                                     <tr class="group-start">
                                         <td rowspan="2">차량</td>
-                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="nobinso" data-price="350000" checked onchange="updateDiyTotal('nobinso')"><strong>장의차량 리무진</strong></label></td>
-                                        <td style="font-weight: 700; color: var(--primary-color); text-align: right;">350,000원</td>
+                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="nobinso" data-price="450000" checked onchange="updateDiyTotal('nobinso')"><strong>장의차량 리무진</strong></label></td>
+                                        <td style="font-weight: 700; color: var(--primary-color); text-align: right;">450,000원</td>
                                         <td style="text-align: left;">의전용 차량</td>
                                     </tr>
                                     <tr>
-                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="nobinso" data-price="400000" onchange="updateDiyTotal('nobinso')"><strong>장의차량 버스</strong></label></td>
-                                        <td style="font-weight: 700; color: var(--primary-color); text-align: right;">400,000원</td>
-                                        <td style="text-align: left;">왕복 150km 기준</td>
+                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="nobinso" data-price="450000" onchange="updateDiyTotal('nobinso')"><strong>장의차량 버스</strong></label></td>
+                                        <td style="font-weight: 700; color: var(--primary-color); text-align: right;">450,000원</td>
+                                        <td style="text-align: left;">왕복 200km 기준</td>
                                     </tr>
                                     <tr class="group-start">
                                         <td rowspan="2">용품</td>
@@ -4669,7 +4670,7 @@
                         <div class="diy-calc-bar">
                             <div class="diy-calc-info">
                                 <span class="diy-calc-label">선택한 맞춤 무빈소 품목 예상 합계 (<span id="diy-count-nobinso">8</span>개 선택)</span>
-                                <span class="diy-calc-total" id="diy-total-nobinso">1,450,000원</span>
+                                <span class="diy-calc-total" id="diy-total-nobinso">1,550,000원</span>
                             </div>
                             <div class="diy-calc-actions">
                                 <button type="button" class="diy-btn-sub" onclick="toggleAllDiy('nobinso', true)">전체선택</button>
@@ -4694,7 +4695,7 @@
 
                         <!-- 맞춤 일반장 조립형 품목 단가표 (접기/펼치기) -->
                         <details class="diy-accordion" id="diy-acc-general">
-                            <summary>📋 맞춤 일반장(가족장) 품목별 단가표 · 수량 조절하기 (13개 품목)</summary>
+                            <summary>📋 맞춤 일반장(가족장) 품목별 단가표 · 수량 조절하기 (14개 품목)</summary>
                             <div class="product-table-wrap">
                                 <table class="product-detail-table" id="diy-table-general">
                                 <thead>
@@ -4708,13 +4709,18 @@
                                 <tbody>
                                     <tr class="group-start">
                                         <td>이동</td>
-                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="general" data-price="100000" checked onchange="updateDiyTotal('general')"><strong>고인이송 앰블런스 (관내)</strong></label></td>
+                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="general" data-price="100000" checked onchange="updateDiyTotal('general')"><strong>이송 앰블런스 (관내)</strong></label></td>
                                         <td style="font-weight: 700; color: var(--primary-color); text-align: right;">100,000원</td>
                                         <td style="text-align: left;">고인 이송</td>
                                     </tr>
                                     <tr class="group-start">
-                                        <td>차량</td>
-                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="general" data-price="450000" checked onchange="updateDiyTotal('general')"><strong>장의버스 (왕복200km)</strong></label></td>
+                                        <td rowspan="2">차량</td>
+                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="general" data-price="450000" onchange="updateDiyTotal('general')"><strong>장의차량 리무진</strong></label></td>
+                                        <td style="font-weight: 700; color: var(--primary-color); text-align: right;">450,000원</td>
+                                        <td style="text-align: left;">의전용 차량</td>
+                                    </tr>
+                                    <tr>
+                                        <td><label class="diy-item-label"><input type="checkbox" class="diy-item-check" data-group="general" data-price="450000" checked onchange="updateDiyTotal('general')"><strong>장의차량 버스 (왕복 200km)</strong></label></td>
                                         <td style="font-weight: 700; color: var(--primary-color); text-align: right;">450,000원</td>
                                         <td style="text-align: left;">왕복 200km 기준</td>
                                     </tr>
@@ -4832,7 +4838,7 @@
                         <div class="diy-calc-bar">
                             <div class="diy-calc-info">
                                 <span class="diy-calc-label">선택한 맞춤 일반장 품목 예상 합계 (<span id="diy-count-general">13</span>개 선택)</span>
-                                <span class="diy-calc-total" id="diy-total-general">1,990,000원</span>
+                                <span class="diy-calc-total" id="diy-total-general">2,090,000원</span>
                             </div>
                             <div class="diy-calc-actions">
                                 <button type="button" class="diy-btn-sub" onclick="toggleAllDiy('general', true)">전체선택</button>
@@ -4878,7 +4884,7 @@
                             <ul style="margin: 0; padding-left: 0; font-size: 0.88rem; line-height: 1.8;">
                                 <li><strong>전문 인력:</strong> 3일 장례지도사 전담 관리 + 1일 입관/염습 상례사 전문 의례</li>
                                 <li><strong>고인 용품:</strong> 화장 오동나무 관 + 화장 전용 수의 + 목함 + 관 내부 생화 꽃장식 + 입관용품 일체</li>
-                                <li><strong>차량 서비스:</strong> 관내 고인 이송 앰뷸런스 + 장의차량(리무진 또는 버스 왕복 150km 중 택1)</li>
+                                <li><strong>차량 서비스:</strong> 관내 고인 이송 앰뷸런스 + 장의차량(리무진 또는 버스 왕복 200km 중 택1)</li>
                                 <li><strong>행정 지원:</strong> 수도권 화장장 예약 및 사망 행정 절차 안내</li>
                             </ul>
                         </div>
@@ -4996,6 +5002,15 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- 수의(壽衣) 특별 할인 가격표 안내 배너 -->
+            <div class="minimal-info-box" style="margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 22px; background: #fff; border: 1.5px solid var(--border-color); border-radius: 14px;">
+                <div style="text-align: left;">
+                    <div style="font-weight: 800; color: var(--primary-color); font-size: 1rem; margin-bottom: 4px;">별길상조 [수의(壽衣) 특별 할인 가격표]</div>
+                    <div style="font-size: 0.88rem; color: var(--text-gray); line-height: 1.5;">기본 화장용 수의 외 업그레이드를 원하시는 유가족분들을 위해 전 등급 수의 특별 할인가를 투명하게 공개합니다. (강매 없음 · 선택 사항)</div>
+                </div>
+                <button type="button" class="product-img-btn" style="margin: 0; padding: 10px 18px; font-size: 0.88rem; white-space: nowrap;" onclick="openProductModal('images/product_shroud_price.jpg', '별길상조 수의(壽衣) 특별 할인 가격표')">수의 특별 할인 가격표 이미지 보기</button>
             </div>
 
             <!-- 공통 유의사항 -->
@@ -5119,7 +5134,7 @@
                 <!-- 실시간 예상 견적 & 질문사항 즉시 안내 박스 -->
                 <div class="estimate-preview-box active" id="estimatePreviewBox" aria-live="polite">
                     <div class="estimate-preview-title" id="previewTypeName">[수도권 기준] 100% 후불제 맞춤 견적 &amp; 즉시 안내</div>
-                    <div class="estimate-preview-price" id="previewPriceRange">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</div>
+                    <div class="estimate-preview-price" id="previewPriceRange">무빈소 149만 원 / 맞춤 가족장 209만 원~ / 일반장 259만 원</div>
                     <p class="estimate-preview-desc" id="previewDesc">위에서 지역·조문객 수·현재 상황·궁금한 점을 선택하시면 맞춤 안내가 바로 표시됩니다. 별도 입력 없이 아래 버튼으로 전담 장례지도사와 즉시 통화하실 수 있습니다.</p>
                     <ul class="estimate-guide-list" id="previewGuideItems"></ul>
                 </div>
@@ -5340,7 +5355,7 @@
             var QUESTION_GUIDE = {
                 cost: {
                     label: '무빈소·가족장 실제 총비용',
-                    body: '무빈소는 상조 149만 원 + 안치실·화장비 포함 총 약 230만~275만 원 선, 조문객 20~50인 소규모 가족장은 맞춤 상조 199만 원~ + 빈소·식대·화장비 포함 총 약 450만~660만 원 선입니다.'
+                    body: '무빈소는 상조 149만 원 + 안치실·화장비 포함 총 약 230만~275만 원 선, 조문객 20~50인 소규모 가족장은 맞춤 상조 209만 원~ + 빈소·식대·화장비 포함 총 약 460만~670만 원 선입니다.'
                 },
                 hall: {
                     label: '장례식장 빈소 섭외·추천',
@@ -5400,12 +5415,12 @@
                 var regionLabel = region ? '[' + region + ' 기준] ' : '[수도권 기준] ';
 
                 if (guest === '무빈소(조용한가족장)' || guest === '조문객 없음') {
-                    previewType.textContent = regionLabel + '추천: 별길 무빈소장례 (패키지 149만 원 / DIY 145만 원~)';
+                    previewType.textContent = regionLabel + '추천: 별길 무빈소장례 (패키지 149만 원 / DIY 기본 155만 원)';
                     previewPrice.textContent = '상조 149만 원 · 시설 실비 포함 총 약 230만~275만 원 선';
                     previewDesc.textContent = '빈소 대관료·식대 없이 안치실과 생화 꽃관 입관식 중심으로 진행되어 총 장례비용을 대폭 절감할 수 있습니다.';
                 } else if (guest === '50명내외(가족중심장례)' || guest === '50명 미만') {
                     previewType.textContent = regionLabel + '추천: 소규모 가족장 / 별길 맞춤 일반장';
-                    previewPrice.textContent = '맞춤형 설계 199만 원~ (또는 일반장 259만 원 미사용 100% 공제)';
+                    previewPrice.textContent = '맞춤형 설계 209만 원~ (또는 일반장 259만 원 미사용 100% 공제)';
                     previewDesc.textContent = '소규모 조문객에 맞춰 불필요한 접객도우미나 상복을 빼고 실속 있게 진행하실 수 있습니다.';
                 } else if (guest === '100명내외(소규모장례)' || guest === '200명내외(중규모장례)' || guest === '300명이상(대규모장례)') {
                     previewType.textContent = regionLabel + '추천: 별길 일반장 패키지 (259만 원 · 미사용 품목 100% 공제)';
@@ -5413,7 +5428,7 @@
                     previewDesc.textContent = '수도권(서울·경기·인천) 희망 장례식장 빈소 섭외부터 화장장 예약까지 전담 장례지도사가 동행합니다.';
                 } else {
                     previewType.textContent = regionLabel + '100% 후불제 맞춤 견적 & 즉시 안내';
-                    previewPrice.textContent = '무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원';
+                    previewPrice.textContent = '무빈소 149만 원 / 맞춤 가족장 209만 원~ / 일반장 259만 원';
                     previewDesc.textContent = '조건과 궁금한 점을 선택하시면 맞춤 안내가 바로 표시되며, 아래 버튼으로 24시간 전담 장례지도사와 즉시 통화하실 수 있습니다.';
                 }
                 renderGuides();
@@ -5463,7 +5478,7 @@
             var modal = document.getElementById('product-img-modal');
             var modalImg = document.getElementById('product-modal-img');
             if (!modal || !modalImg) return;
-            modalImg.src = src;
+            modalImg.src = window.__addImgTs ? window.__addImgTs(src) : src;
             modalImg.alt = title || '상품 상세 안내';
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -5549,7 +5564,7 @@
                                 <td class="col-label">대표 상품 정찰가</td>
                                 <td class="col-prepaid">일반장 평균 450만 원</td>
                                 <td class="col-gap" aria-hidden="true"></td>
-                                <td class="col-good">무빈소 149만 원 / 맞춤 가족장 199만 원~ / 일반장 259만 원</td>
+                                <td class="col-good">무빈소 149만 원 / 맞춤 가족장 209만 원~ / 일반장 259만 원</td>
                             </tr>
                             <tr>
                                 <td class="col-label">미사용 품목 정산</td>
@@ -6136,7 +6151,7 @@
                 <details class="faq-item-main" data-category="cost">
                     <summary><span>Q6.</span> 후불제 상조가 선불제 상조보다 합리적인 이유는 무엇인가요?</summary>
                     <div class="faq-answer-main">
-                        선불제 상조는 5~10년 이상 매월 납입금을 부담해야 하고 중도 해약·폐업 시 원금 손실 위험이 존재합니다. 반면 별길상조의 <strong>100% 후불제 상조</strong>는 월 납입금이 0원이며, 영업 수당·사은품 거품 없이 실제 사용한 품목과 인력만 장례 종료 후 정산하기 때문에 무빈소 149만 원·맞춤 일반장 199만 원·일반장 패키지 259만 원 등 합리적인 정찰가로 이용하실 수 있습니다.
+                        선불제 상조는 5~10년 이상 매월 납입금을 부담해야 하고 중도 해약·폐업 시 원금 손실 위험이 존재합니다. 반면 별길상조의 <strong>100% 후불제 상조</strong>는 월 납입금이 0원이며, 영업 수당·사은품 거품 없이 실제 사용한 품목과 인력만 장례 종료 후 정산하기 때문에 무빈소 149만 원·맞춤 일반장 209만 원·일반장 패키지 259만 원 등 합리적인 정찰가로 이용하실 수 있습니다.
                     </div>
                 </details>
 
