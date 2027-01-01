@@ -3,21 +3,15 @@
 // PWA 오프라인 기능 및 캐싱 지원
 // ============================================================
 
-const CACHE_NAME = 'byeolgil-v5';
+const CACHE_NAME = 'byeolgil-v6';
 const OFFLINE_URL = '/offline.html';
 
-// 캐시할 정적 리소스 목록
+// 캐시할 정적 리소스 목록 (서비스 아이콘은 인라인 SVG로 전환됨)
 const CACHE_ASSETS = [
     '/offline.html',
     '/manifest.json',
     '/images/hero_main.jpg',
-    '/images/2.png',
-    '/images/3.png',
-    '/images/4.png',
-    '/images/6.png',
-    '/images/7.png',
-    '/images/8.png',
-    '/images/9.png'
+    '/images/6.png'
 ];
 
 // Service Worker 설치
@@ -64,9 +58,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const url = event.request.url;
 
-    // 외부 리소스(GA, 폰트 등) 및 GET 이외 요청, version.txt는 그대로 통과
+    // 외부 리소스(GA, 폰트 CDN 등) 및 GET 이외 요청, version.txt는 그대로 통과
     if (url.includes('google') ||
         url.includes('fonts.') ||
+        url.includes('cdn.jsdelivr.net') ||
         url.includes('version.txt') ||
         event.request.method !== 'GET') {
         return;
